@@ -7,6 +7,7 @@
 
 #include "units.h"
 
+#include <QAccessibilityHints>
 #include <QFont>
 #include <QFontMetrics>
 #include <QGuiApplication>
@@ -37,15 +38,19 @@ public:
         , smallSpacing(4)
         , mediumSpacing(6)
         , largeSpacing(8)
-        , veryLongDuration(400)
-        , longDuration(200)
-        , shortDuration(100)
-        , veryShortDuration(50)
         , humanMoment(2000)
         , toolTipDelay(700)
         , cornerRadius(5)
         , iconSizes(new IconSizes(units))
     {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 12, 0)
+        longDuration = QGuiApplication::styleHints()->accessibility()->motionPreference() == Qt::MotionPreference::ReducedMotion ? 0 : 200;
+#else
+        longDuration = 200;
+#endif
+        veryLongDuration = longDuration * 2;
+        shortDuration = longDuration / 2;
+        veryShortDuration = longDuration / 4;
     }
 
     // Font metrics used for Units.
