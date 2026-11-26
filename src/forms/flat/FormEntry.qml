@@ -94,8 +94,9 @@ FT.FormEntry {
             right: parent.right
             top: parent.top
             bottom: parent.bottom
-            leftMargin: !mainLayout.formLayout || mainLayout.formLayout.__collapsed || root.fullWidth || !formGroup ? padding : formGroup.__assignedWidthForLabels + Platform.Units.largeSpacing * 2
-            rightMargin: padding
+            property bool useSpaceForLabels: mainLayout.formLayout && !mainLayout.formLayout.__collapsed && !root.fullWidth && formGroup
+            leftMargin: !useSpaceForLabels || (formGroup instanceof GridFormGroup && root.x > 0) ? 0 : formGroup.__assignedWidthForLabels + Platform.Units.largeSpacing * 2
+            rightMargin: useSpaceForLabels && (formGroup instanceof GridFormGroup && root.x > 0) ? formGroup.__assignedWidthForLabels + Platform.Units.largeSpacing * 2 : 0
         }
 
         spacing: Platform.Units.smallSpacing
@@ -120,7 +121,7 @@ FT.FormEntry {
                 return null;
             }
             while (candidate) {
-                if (candidate instanceof FormGroup) {
+                if (candidate instanceof FormGroup || candidate instanceof GridFormGroup) {
                     return candidate;
                 }
                 candidate = candidate.parent
@@ -144,6 +145,9 @@ FT.FormEntry {
             Layout.minimumWidth: contentItemWrapper.Layout.minimumWidth
             Layout.preferredWidth: contentItemWrapper.implicitWidth
             Layout.maximumWidth: contentItemWrapper.Layout.maximumWidth
+
+            Layout.leftMargin: leadingItems.visibleChildren > 0 ? 0 : -mainLayout.spacing
+            Layout.rightMargin: trailingItems.visibleChildren > 0 ? 0 : -mainLayout.spacing
 
             Binding {
                 readonly property bool firstEntry: root.parent?.children[0] === root
@@ -173,7 +177,7 @@ FT.FormEntry {
 
                     spacing: parent.spacing // Ensure that `contentItem.parent.spacing` works
                     implicitWidth: contentItem?.Layout.preferredWidth > 0 ? (contentItem?.Layout.preferredWidth ?? 0) : (contentItem?.implicitWidth ?? 0)
-                    Layout.fillWidth: contentItem?.Layout.fillWidth ?? false
+                    Layout.fillWidth: mainLayout.formGroup instanceof GridFormGroup || (contentItem?.Layout.fillWidth ?? false)
                     Layout.minimumWidth: contentItem?.Layout.minimumWidth ?? -1
                     Layout.maximumWidth: contentItem?.Layout.maximumWidth ?? -1
                     contentItem: root.contentItem
