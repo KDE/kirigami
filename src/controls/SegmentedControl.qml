@@ -24,6 +24,7 @@ KT.SegmentedControl {
         QQC.ToolButton {
             id: button
 
+            flat: false
             padding: 5 // This hardcoded 5 is to match current breeze qstyle buttons
             implicitHeight: icon.implicitHeight + topPadding + bottomPadding
 
