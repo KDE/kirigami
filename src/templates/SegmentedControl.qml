@@ -13,7 +13,7 @@ import QtQuick.Controls as QQC
   \inqmlmodule org.kde.kirigami
   \inherits Control
 
-  \brief A control that Shows a series of buttons representing actions.
+  \brief A control that shows a series of buttons representing actions.
   If the style allows, they will look joined as a single segmented button.
 
   \since 6.33
