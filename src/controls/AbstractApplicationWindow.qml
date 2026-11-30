@@ -240,7 +240,7 @@ QQC2.ApplicationWindow {
     property alias __pageStackAlias: root.pageStack
     contentItem.z: 1
     contentItem.anchors.fill: contentItem.parent
-    contentItem.anchors.topMargin: header?.visible ? header.height : 0
+    contentItem.anchors.topMargin: (header?.visible ? header.height : 0) + (menuBar?.visible ? menuBar.height : 0)
     contentItem.anchors.leftMargin: root.globalDrawer && root.globalDrawer.modal === false && (!root.pageStack || root.pageStack.leftSidebar !== root.globalDrawer) ? root.globalDrawer.width * root.globalDrawer.position : 0
     contentItem.anchors.rightMargin: root.contextDrawer && root.contextDrawer.modal === false ? root.contextDrawer.width * root.contextDrawer.position : 0
     contentItem.anchors.bottomMargin: footer && footer.visible ? footer.height : 0
