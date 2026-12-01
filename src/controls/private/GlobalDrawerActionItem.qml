@@ -34,7 +34,7 @@ QQC2.ItemDelegate {
 
     checked: checkedBinding()
     highlighted: checked
-    activeFocusOnTab: true
+    activeFocusOnTab: !isSeparator
 
     contentItem: RowLayout {
         spacing: Platform.Units.largeSpacing
