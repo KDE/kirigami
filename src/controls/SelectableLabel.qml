@@ -243,6 +243,8 @@ QQC2.Control {
         id: textEdit
 
         property alias cursorShape: hoverHandler.cursorShape
+        // hoveredToolTip is "title" tag on a link or image, new in Qt 6.13.
+        readonly property string toolTip: textEdit.hoveredToolTip || hoveredLink
 
         activeFocusOnTab: root.activeFocusOnTab
         color: Platform.Theme.textColor
@@ -319,7 +321,7 @@ QQC2.Control {
         }
 
         QQC2.ToolTip.delay: Platform.Units.toolTipDelay
-        QQC2.ToolTip.visible: textEdit.hoveredLink
+        QQC2.ToolTip.visible: textEdit.toolTip
 
         Binding {
             id: toolTipXBinding
@@ -347,10 +349,10 @@ QQC2.Control {
             when: toolTipXBinding.overrideToolTipCoordinates
         }
 
-        onHoveredLinkChanged: {
-            if (textEdit.hoveredLink) {
+        onToolTipChanged: {
+            if (textEdit.toolTip) {
                 // Don't reset tooltip text when it's empty so that it doesn't disappear immediately while tooltip is fading out
-                QQC2.ToolTip.text = textEdit.hoveredLink
+                QQC2.ToolTip.text = textEdit.toolTip;
                 // hoverHandler.point.position is not updated yet when onHoveredLinkChanged is called, delay using callLater
                 Qt.callLater(() => {
                     toolTipXBinding.toolTipOriginX = hoverHandler.point.position.x
