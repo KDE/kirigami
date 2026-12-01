@@ -50,8 +50,7 @@ FT.FormEntry {
         text: Primitives.MnemonicData.richTextLabel
         wrapMode: Text.WordWrap
         Accessible.name: Primitives.MnemonicData.plainTextLabel
-        // We should use this instead of the binding but this makes qt crash due to QTBUG-146127
-        // Accessible.labelFor: visible ? root.contentItem : null
+        Accessible.labelFor: root.contentItem
         Shortcut {
             sequence: label.Primitives.MnemonicData.sequence
             onActivated: {
@@ -65,13 +64,6 @@ FT.FormEntry {
                 }
             }
         }
-    }
-
-    // Replace with Accessible.labelFor once QTBUG-146127 is fixed
-    Binding {
-        target: root.contentItem.Accessible
-        property: "labelledBy"
-        value: label.visible ? label : inlineLabel
     }
 
     T.ItemDelegate {
@@ -125,6 +117,7 @@ FT.FormEntry {
                 text: label.Primitives.MnemonicData.richTextLabel
                 wrapMode: Text.WordWrap
                 Accessible.name: label.Primitives.MnemonicData.plainTextLabel
+                Accessible.labelFor: root.contentItem
             }
             RowLayout {
                 id: leadingItems

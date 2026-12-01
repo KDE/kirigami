@@ -32,7 +32,7 @@ FT.FormEntry {
             rightMargin: Platform.Units.largeSpacing
             topMargin: root.contentItem?.parent.y + root.contentItem?.KirigamiLayouts.FormData.buddyFor.y + layout.y + root.contentItem?.KirigamiLayouts.FormData.buddyFor.height/2 - label.height/2 ?? 0
         }
-        visible: text.length > 0 && (!mainLayout.formLayout?.__collapsed ?? true) && !root.fullWidth
+        visible: (!mainLayout.formLayout?.__collapsed ?? true) && !root.fullWidth
         Primitives.MnemonicData.enabled: {
                 const buddy = root.contentItem?.KirigamiLayouts.FormData.buddyFor as Item;
                 if (buddy && buddy.enabled && buddy.visible && buddy.activeFocusOnTab) {
@@ -47,8 +47,7 @@ FT.FormEntry {
         Primitives.MnemonicData.label: root.title
         text: Primitives.MnemonicData.richTextLabel
         Accessible.name: Primitives.MnemonicData.plainTextLabel
-        // We should use this instead of the binding but this makes qt crash due to QTBUG-146127
-        // Accessible.labelFor: visible ? root.contentItem : null
+        Accessible.labelFor: root.contentItem
         Shortcut {
             sequence: label.Primitives.MnemonicData.sequence
             onActivated: {
@@ -161,6 +160,8 @@ FT.FormEntry {
                 topPadding: Platform.Units.largeSpacing
                 visible: ((mainLayout.formLayout?.__collapsed ?? true) || root.fullWidth) && text.length > 0
                 text: label.Primitives.MnemonicData.richTextLabel
+                Accessible.name: label.Primitives.MnemonicData.plainTextLabel
+                Accessible.labelFor: root.contentItem
             }
 
             RowLayout {
