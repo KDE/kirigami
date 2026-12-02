@@ -1,10 +1,11 @@
 # Translation of libkirigami2plugin_qt.po into Serbian.
-# Chusslove Illich <caslav.ilic@gmx.net>, 2017.
+# Chusslove Illich <caslav.ilic@gmx.net>, 2017, 2018.
+# Nemanja Hiršl <nemhirsl@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: libkirigami2plugin_qt\n"
-"PO-Revision-Date: 2017-10-06 17:14+0200\n"
-"Last-Translator: Chusslove Illich <caslav.ilic@gmx.net>\n"
+"PO-Revision-Date: 2026-12-01 11:28+0100\n"
+"Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
 "Language: sr@ijekavian\n"
 "MIME-Version: 1.0\n"
@@ -21,92 +22,89 @@ msgstr ""
 #, qt-format
 msgctxt "AboutItem|"
 msgid "Visit %1's KDE Store page"
-msgstr ""
+msgstr "Посјети страницу %1 у Радњи КДЕ‑а"
 
 #: controls/AboutItem.qml:191
 #, qt-format
 msgctxt "AboutItem|"
 msgid "Send an email to %1"
-msgstr ""
+msgstr "Пошаљи е‑пошту на %1"
 
 #: controls/AboutItem.qml:232
 msgctxt "AboutItem|"
 msgid "Copyright"
-msgstr ""
+msgstr "Ауторска права"
 
 #: controls/AboutItem.qml:241
 msgctxt "AboutItem|"
 msgid "License"
-msgstr ""
+msgstr "Лиценца"
 
 #: controls/AboutItem.qml:293
 msgctxt "AboutItem|"
 msgid "Homepage"
-msgstr ""
+msgstr "Домаћа страница"
 
 #: controls/AboutItem.qml:307
 msgctxt "AboutItem|"
 msgid "Donate"
-msgstr ""
+msgstr "Донирај"
 
 #: controls/AboutItem.qml:321
 msgctxt "AboutItem|"
 msgid "Get Involved"
-msgstr ""
+msgstr "Укључи се"
 
 #: controls/AboutItem.qml:335
 msgctxt "AboutItem|"
 msgid "Report a bug"
-msgstr ""
+msgstr "Пријави грешку"
 
 #: controls/AboutItem.qml:346
 msgctxt "AboutItem|"
 msgid "Libraries in use"
-msgstr ""
+msgstr "Коришћене библиотеке"
 
 #: controls/AboutItem.qml:378
 msgctxt "AboutItem|"
 msgid "Show author photos"
-msgstr ""
+msgstr "Прикажи фотографије аутора"
 
 #: controls/AboutItem.qml:381
 msgctxt "AboutItem|"
 msgid "Authors"
-msgstr ""
+msgstr "Аутори"
 
 #: controls/AboutItem.qml:391
 msgctxt "AboutItem|"
 msgid "Credits"
-msgstr ""
+msgstr "Заслуге"
 
 #: controls/AboutItem.qml:401
 msgctxt "AboutItem|"
 msgid "Translators"
-msgstr ""
+msgstr "Преводиоци"
 
 #: controls/AboutPage.qml:115
 #, qt-format
 msgctxt "AboutPage|"
 msgid "About %1"
-msgstr ""
+msgstr "О програму %1"
 
 #: controls/AbstractApplicationWindow.qml:177
 msgctxt "AbstractApplicationWindow|"
 msgid "Quit"
-msgstr ""
+msgstr "Напусти"
 
 #: controls/ActionToolBar.qml:209
-#, fuzzy
-#| msgctxt "ContextDrawer|"
-#| msgid "Actions"
 msgctxt "ActionToolBar|"
 msgid "More Actions"
-msgstr "Радње"
+msgstr "Више радњи"
 
 #: controls/Chip.qml:45
 msgctxt "Chip|"
 msgid "Remove"
-msgstr ""
+msgstr "Уклони"
 
 #: controls/ContextDrawer.qml:65
 msgctxt "ContextDrawer|"
@@ -116,7 +114,7 @@ msgstr "Радње"
 #: controls/ContextualHelpButton.qml:60
 msgctxt "ContextualHelpButton|"
 msgid "Show Contextual Help"
-msgstr ""
+msgstr "Прикажи контекстну помоћ"
 
 #: controls/GlobalDrawer.qml:372
 msgctxt "GlobalDrawer|"
@@ -126,201 +124,181 @@ msgstr "Назад"
 #: controls/GlobalDrawer.qml:769
 msgctxt "GlobalDrawer|"
 msgid "Close Sidebar"
-msgstr ""
+msgstr "Затвори бочну траку"
 
 #: controls/GlobalDrawer.qml:774
 msgctxt "GlobalDrawer|"
 msgid "Open Sidebar"
-msgstr ""
+msgstr "Отвори бочну траку"
 
 #: controls/ListItemDragHandle.qml:154
 msgctxt "ListItemDragHandle|"
 msgid "Reorder"
-msgstr ""
+msgstr "Преуреди"
 
 #: controls/ListItemDragHandle.qml:175
 msgctxt "ListItemDragHandle|"
 msgid "Press Space to start reordering this item"
-msgstr ""
+msgstr "Притисните Space да почнете преуређивање ове ставке"
 
 #: controls/ListItemDragHandle.qml:180
 msgctxt "ListItemDragHandle|"
 msgid "Arrow Up/Down keys to move"
-msgstr ""
+msgstr "Тастери стрелица горе/доље за помијерање"
 
 #: controls/LoadingPlaceholder.qml:59
 msgctxt "LoadingPlaceholder|"
 msgid "Loading…"
-msgstr ""
+msgstr "Учитавам…"
 
 #: controls/PasswordField.qml:44
 msgctxt "PasswordField|"
 msgid "Password"
-msgstr ""
+msgstr "Лозинка"
 
 #: controls/PasswordField.qml:47
 msgctxt "PasswordField|"
 msgid "Hide Password"
-msgstr ""
+msgstr "Сакриј лозинку"
 
 #: controls/PasswordField.qml:47
 msgctxt "PasswordField|"
 msgid "Show Password"
-msgstr ""
+msgstr "Прикажи лозинку"
 
 #: controls/private/globaltoolbar/HandleButton.qml:24
 msgctxt "HandleButton|"
 msgid "Close menu"
-msgstr ""
+msgstr "Затвори мени"
 
 #: controls/private/globaltoolbar/HandleButton.qml:24
 msgctxt "HandleButton|"
 msgid "Open menu"
-msgstr ""
+msgstr "Отвори мени"
 
 #: controls/private/globaltoolbar/NavigationButtons.qml:102
-#, fuzzy
-#| msgctxt "BackButton|"
-#| msgid "Navigate Back"
 msgctxt "NavigationButtons|"
 msgid "Navigate Back"
 msgstr "Иди назад"
 
 #: controls/private/globaltoolbar/NavigationButtons.qml:119
-#, fuzzy
-#| msgctxt "ForwardButton|"
-#| msgid "Navigate Forward"
 msgctxt "NavigationButtons|"
 msgid "Navigate Forward"
-msgstr "Иди напред"
+msgstr "Иди напријед"
 
 #: controls/private/PrivateActionToolButton.qml:120
 #, qt-format
 msgctxt "@info:tooltip %1 is a keyboard shorcut|"
 msgid "Trigger this action with %1"
-msgstr ""
+msgstr "Покрени ову радњу помоћу %1"
 
 #: controls/private/PrivateActionToolButton.qml:127
 #, qt-format
 msgctxt ""
 "@info:tooltip %1 is the tooltip of an action, %2 is its keyboard shorcut|"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: controls/SearchField.qml:89
 msgctxt "SearchField|"
 msgid "Search…"
-msgstr ""
+msgstr "Тражи…"
 
 #: controls/SearchField.qml:91
 msgctxt "SearchField|"
 msgid "Search"
-msgstr ""
+msgstr "Тражи"
 
 #: controls/SearchField.qml:101
 msgctxt "SearchField|"
 msgid "Clear search"
-msgstr ""
+msgstr "Очисти претрагу"
 
 #: controls/SelectableLabel.qml:298
 msgctxt "SelectableLabel|"
 msgid "Copy"
-msgstr ""
+msgstr "Копирај"
 
 #: controls/SelectableLabel.qml:311
 msgctxt "SelectableLabel|"
 msgid "Select All"
-msgstr ""
+msgstr "Изабери све"
 
 #: controls/UrlButton.qml:53
 #, qt-format
 msgctxt "UrlButton|@info:whatsthis"
 msgid "Open link %1"
-msgstr ""
+msgstr "Отвори везу %1"
 
 #: controls/UrlButton.qml:54
 msgctxt "UrlButton|@info:whatsthis"
 msgid "Open link"
-msgstr ""
+msgstr "Отвори везу"
 
 #: controls/UrlButton.qml:102
 msgctxt "UrlButton|"
 msgid "Copy Link to Clipboard"
-msgstr ""
+msgstr "Копирај везу у клипборд"
 
 #: dialogs/DialogHeaderTopContent.qml:104
 msgctxt "DialogHeaderTopContent|@action:button close dialog"
 msgid "Close"
-msgstr ""
+msgstr "Затвори"
 
 #: platform/settings.cpp:220
 #, qt-format
 msgctxt "Kirigami::Platform::Settings|"
 msgid "KDE Frameworks %1"
-msgstr ""
+msgstr "Радни оквири КДЕ‑а %1"
 
 #: platform/settings.cpp:222
 #, qt-format
 msgctxt "Kirigami::Platform::Settings|"
 msgid "The %1 windowing system"
-msgstr ""
+msgstr "Прозорски систем %1"
 
 #: platform/settings.cpp:223
 #, qt-format
 msgctxt "Kirigami::Platform::Settings|"
 msgid "Qt %2 (built against %3)"
-msgstr ""
+msgstr "КуТ %2 (изграђено према %3)"
 
 #: templates/InlineMessage.qml:353
 msgctxt "InlineMessage|"
 msgid "Success"
-msgstr ""
+msgstr "Успјех"
 
 #: templates/InlineMessage.qml:355
 msgctxt "InlineMessage|"
 msgid "Warning"
-msgstr ""
+msgstr "Упозорење"
 
 #: templates/InlineMessage.qml:357
 msgctxt "InlineMessage|"
 msgid "Error"
-msgstr ""
+msgstr "Грешка"
 
 #: templates/InlineMessage.qml:359
 msgctxt "InlineMessage|"
 msgid "Note"
-msgstr ""
+msgstr "Напомена"
 
 #: templates/InlineMessage.qml:446
 msgctxt "InlineMessage|"
 msgid "Close"
-msgstr ""
+msgstr "Затвори"
 
 #: templates/OverlayDrawer.qml:149
 msgctxt "OverlayDrawer|"
 msgid "Close drawer"
-msgstr ""
+msgstr "Затвори фиоку"
 
 #: templates/OverlayDrawer.qml:155
 msgctxt "OverlayDrawer|"
 msgid "Open drawer"
-msgstr ""
+msgstr "Отвори фиоку"
 
 #: templates/OverlaySheet.qml:317
 msgctxt "OverlaySheet|@action:button close dialog"
 msgid "Close"
-msgstr ""
-
-#, fuzzy
-#~| msgctxt "ForwardButton|"
-#~| msgid "Navigate Forward"
-#~ msgctxt "PageTab|"
-#~ msgid "Navigate to %1."
-#~ msgstr "Иди напред"
-
-#, fuzzy
-#~| msgctxt "ContextDrawer|"
-#~| msgid "Actions"
-#~ msgctxt "ToolBarApplicationHeader|"
-#~ msgid "More Actions"
-#~ msgstr "Радње"
+msgstr "Затвори"
