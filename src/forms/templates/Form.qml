@@ -131,7 +131,6 @@ Item {
         }
         anchors {
             top: parent.top
-            topMargin: Platform.Units.largeSpacing
             horizontalCenter: parent.horizontalCenter
         }
 

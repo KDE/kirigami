@@ -27,13 +27,11 @@ FT.FormGroup {
     KirigamiLayouts.HeaderFooterLayout {
         id: layout
         anchors.fill: parent
-        property bool compactMargins: parentLayout.width >= parentLayout.parent.width
         property ColumnLayout parentLayout: root.parent as ColumnLayout
         spacing: Platform.Units.smallSpacing
 
         header: KC.Heading {
             level: 5
-            leftPadding: Platform.Units.cornerRadius + (layout.compactMargins ? Platform.Units.largeSpacing : 0)
             font.weight: Font.DemiBold
             visible: text.length > 0
             text: root.title
@@ -41,8 +39,6 @@ FT.FormGroup {
         contentItem: KC.AbstractCard {
             padding: 0
             implicitWidth: innerLayout.implicitWidth + __assignedWidthForLabels
-            rightInset: layout.compactMargins ? -Platform.Units.largeSpacing : 0
-            leftInset: rightInset
             contentItem: ColumnLayout {
                 id: innerLayout
                 property real labelWidth: 0

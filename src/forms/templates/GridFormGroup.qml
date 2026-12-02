@@ -96,20 +96,15 @@ FormGroup {
 
     KL.HeaderFooterLayout {
         id: layout
-        anchors {
-            fill: parent
-            leftMargin: compactMargins ? -Platform.Units.largeSpacing : 0
-            rightMargin: compactMargins ? -Platform.Units.largeSpacing : 0
-        }
+        anchors.fill: parent
 
-        property bool compactMargins: parentLayout.width >= parentLayout.parent.width
         property ColumnLayout parentLayout: root.parent as ColumnLayout
 
         spacing: Platform.Units.smallSpacing
 
         header: KC.Heading {
             level: 5
-            leftPadding: Platform.Units.cornerRadius + (layout.compactMargins ? Platform.Units.largeSpacing : 0)
+            leftPadding: Platform.Units.cornerRadius
             font.weight: Font.DemiBold
             visible: text.length > 0
             text: root.title
