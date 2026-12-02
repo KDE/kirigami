@@ -32,6 +32,7 @@ FT.FormGroup {
 
         header: KC.Heading {
             level: 5
+            leftPadding: Platform.Units.cornerRadius
             font.weight: Font.DemiBold
             visible: text.length > 0
             text: root.title
