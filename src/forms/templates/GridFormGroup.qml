@@ -131,6 +131,14 @@ FormGroup {
         }
     }
 
+    /*!
+      \brief Group background Item.
+
+      In the GridFormGroup when there is more than one column a different background for each entry will be drawn.
+
+      Sometimes it might be desiderable to vave groups without a background, such as when groups are inside a small popup dialog.
+      in those cases set this property to null.
+     */
     property Item background  // TODO: make this a Control? I don't like contentItem being accessible
 
     Binding {

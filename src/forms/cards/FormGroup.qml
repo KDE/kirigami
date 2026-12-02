@@ -29,6 +29,7 @@ FT.FormGroup {
         anchors.fill: parent
         property ColumnLayout parentLayout: root.parent as ColumnLayout
         spacing: Platform.Units.smallSpacing
+        implicitWidth: innerLayout.implicitWidth + __assignedWidthForLabels
 
         header: KC.Heading {
             level: 5
@@ -37,22 +38,30 @@ FT.FormGroup {
             visible: text.length > 0
             text: root.title
         }
-        contentItem: KC.AbstractCard {
-            padding: 0
-            implicitWidth: innerLayout.implicitWidth + __assignedWidthForLabels
-            contentItem: ColumnLayout {
-                id: innerLayout
-                property real labelWidth: 0
-                property real __assignedWidthForLabels: 0
-                onImplicitWidthChanged: {
-                    let w = 0;
-                    for (let entry of children) {
-                        w = Math.max(w, entry?.__textLabelWidth ?? 0);
-                    }
-                    labelWidth = w;
+        contentItem: ColumnLayout {
+            id: innerLayout
+            property real labelWidth: 0
+            property real __assignedWidthForLabels: 0
+            onImplicitWidthChanged: {
+                let w = 0;
+                for (let entry of children) {
+                    w = Math.max(w, entry?.__textLabelWidth ?? 0);
                 }
-                spacing: 0
+                labelWidth = w;
             }
+            spacing: 0
+        }
+    }
+
+    background: KC.AbstractCard {}
+
+    Binding {
+        when: root.background !== null
+        root.background {
+            parent: root
+            z: -1
+            anchors.fill: root.background.parent
+            anchors.topMargin: innerLayout.y
         }
     }
 }

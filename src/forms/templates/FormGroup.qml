@@ -69,4 +69,12 @@ Item {
       for semantically group different settings categories
      */
     property string title
+
+    /*!
+      \brief Group background Item.
+
+      Sometimes it might be desiderable to vave groups without a background, such as when groups are inside a small popup dialog.
+      in those cases set this property to null.
+      */
+    property Item background
 }

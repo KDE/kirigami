@@ -29,6 +29,7 @@ FT.FormGroup {
     // Internal
     readonly property real __formSpacing: root.parent?.spacing ?? Platform.Units.largeSpacing + Platform.Units.smallSpacing
 
+    background: Item {}
 
     ColumnLayout {
         id: layout
