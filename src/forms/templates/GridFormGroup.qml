@@ -103,8 +103,11 @@ FormGroup {
         spacing: Platform.Units.smallSpacing
 
         header: KC.Heading {
-            level: 5
-            leftPadding: Platform.Units.cornerRadius
+            // Assumption: on flat style the background is empty
+            readonly property bool isFlat: root.background.children.length === 0
+            level: isFlat ? 3 : 5
+            leftPadding: isFlat ? 0 : Platform.Units.cornerRadius
+            horizontalAlignment: isFlat ? Text.AlignHCenter : Text.AlignLeft
             font.weight: Font.DemiBold
             visible: text.length > 0
             text: root.title
