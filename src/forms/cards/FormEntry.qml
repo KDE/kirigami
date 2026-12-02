@@ -70,10 +70,13 @@ FT.FormEntry {
         id: impl
         anchors.fill: parent
         implicitWidth: mainLayout.implicitWidth + leftPadding + rightPadding
-        implicitHeight: mainLayout.implicitHeight + topPadding + bottomPadding
+        // Same height for items with or without icon
+        implicitHeight: Math.max(mainLayout.implicitHeight, Platform.Units.iconSizes.smallMedium) + topPadding + bottomPadding
         padding: Platform.Units.largeSpacing
 
-        leftPadding: !impl.formLayout || impl.formLayout.__collapsed || root.fullWidth ? padding : root.parent?.__assignedWidthForLabels + Platform.Units.largeSpacing * 2
+        leftPadding: !impl.formLayout || impl.formLayout.__collapsed || root.fullWidth
+            ? padding
+            : (root.parent?.__assignedWidthForLabels > 0 ? root.parent?.__assignedWidthForLabels + padding * 2 : padding)
 
         readonly property Form formLayout: {
             let candidate = root.parent
@@ -105,7 +108,7 @@ FT.FormEntry {
 
         contentItem: GridLayout {
             id: mainLayout
-            readonly property real spacing: Platform.Units.smallSpacing
+            readonly property real spacing: Platform.Units.mediumSpacing
             columnSpacing: spacing
             rowSpacing: spacing
             columns: 1 + leadingItems.visible + trailingItems.visible

@@ -74,6 +74,8 @@ Forms.FormEntry { // Needs to be instantiated from the global forms import in or
     trailingItems: Primitives.Icon {
         Layout.fillHeight: true
         Layout.maximumHeight: root.triggerIcon.height <= 0 ? Platform.Units.iconSizes.small : Infinity
+        // This larger width will give the icon the same top/right/bottom margins to the card boders
+        Layout.maximumWidth: root.triggerIcon.width <= 0 ? Platform.Units.iconSizes.smallMedium : Infinity
         source: root.triggerIcon.name || root.triggerIcon.source
         color: root.triggerIcon.color
         enabled: root.action.enabled
