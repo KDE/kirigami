@@ -100,6 +100,7 @@ set_tests_properties(
 )
 
 set_tests_properties(
+    tst_keynavigation.qml
     tst_listitemdraghandle.qml
     tst_navigationtabbar.qml
     wheelhandler/tst_scrolling.qml
