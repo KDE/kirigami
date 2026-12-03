@@ -69,10 +69,7 @@ T.Control {
        \brief This property holds the source size of the user's profile picture.
        \sa {Image::sourceSize} {Image.sourceSize}
      */
-    property size sourceSize: {
-        width: width
-        height: height
-    }
+    property size sourceSize: Qt.size(root.width, root.height)
 
     /*!
        \brief This property holds the color to use for this avatar.
