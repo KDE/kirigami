@@ -8,6 +8,7 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.forms as Forms
+import org.kde.kirigami.controls as KC
 
 /*!
   \qmltype Form
@@ -139,5 +140,36 @@ Item {
                 ? Math.min(implicitWidth, parent.width, Platform.Units.gridUnit * 30)
                 : Math.min(Math.max(implicitWidth, twinImplicitWidth), parent.width)
         spacing: Platform.Units.largeSpacing + Platform.Units.smallSpacing
+    }
+
+    QtObject {
+        id: __internal
+
+        property KC.ScrollablePage scrollablePage: findAncestor(root, (item) => item as KC.ScrollablePage) as KC.ScrollablePage
+
+        function findAncestor(item: Item, predicate: /*function Item => bool*/ var): Item {
+            let target = item?.parent
+            while (target && !predicate(target)) {
+                target = target.parent
+            }
+            return target ?? null
+        }
+
+        function ensureVisible(item: Item): void {
+            if (item && __internal.scrollablePage) {
+                const itemPosition = scrollablePage.flickable.contentItem.mapFromItem(item, 0, 0)
+                __internal.scrollablePage.ensureVisible(item, itemPosition.x - item.x, itemPosition.y - item.y)
+            }
+        }
+    }
+
+    Connections {
+        target: root.Window
+        enabled: __internal.scrollablePage
+        function onActiveFocusItemChanged(): void {
+            if (root.Window.activeFocusItem && __internal.findAncestor(root.Window.activeFocusItem, (item) => item === root)) {
+                __internal.ensureVisible(root.Window.activeFocusItem)
+            }
+        }
     }
 }
