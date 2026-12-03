@@ -30,8 +30,8 @@ FT.FormEntry {
         id: label
         anchors {
             top: parent.top
-            right: parent.left
-            rightMargin: -impl.leftPadding + Platform.Units.largeSpacing
+            right: impl.left
+            rightMargin: (Application.layoutDirection === Qt.RightToLeft ? -impl.rightPadding : -impl.leftPadding) + Platform.Units.largeSpacing
             topMargin: root.contentItem.KirigamiLayouts.FormData.buddyFor.y + root.contentItem.KirigamiLayouts.FormData.buddyFor.height/2 - label.height/2 + contentItemWrapper.y + impl.topPadding
         }
         visible: text.length > 0 && !root.fullWidth && !(impl.formLayout?.__collapsed ?? true)
@@ -74,7 +74,10 @@ FT.FormEntry {
         implicitHeight: Math.max(mainLayout.implicitHeight, Platform.Units.iconSizes.smallMedium) + topPadding + bottomPadding
         padding: Platform.Units.largeSpacing
 
-        leftPadding: !impl.formLayout || impl.formLayout.__collapsed || root.fullWidth
+        leftPadding: !impl.formLayout || impl.formLayout.__collapsed || root.fullWidth || Application.layoutDirection === Qt.RightToLeft
+            ? padding
+            : (root.parent?.__assignedWidthForLabels > 0 ? root.parent?.__assignedWidthForLabels + padding * 2 : padding)
+        rightPadding: !impl.formLayout || impl.formLayout.__collapsed || root.fullWidth || Application.layoutDirection === Qt.LeftToRight
             ? padding
             : (root.parent?.__assignedWidthForLabels > 0 ? root.parent?.__assignedWidthForLabels + padding * 2 : padding)
 
