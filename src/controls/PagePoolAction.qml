@@ -152,6 +152,10 @@ KC.Action {
         const stack = useLayers ? pageStack.layers : pageStack
 
         if (pageItem != null && stack.currentItem == pageItem) {
+            // Triggering toggled the checked state, but the page is still shown
+            if (checkable) {
+                _private.setChecked(true);
+            }
             return;
         }
 
