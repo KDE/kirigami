@@ -232,12 +232,12 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr "अन्वेषणं स्पष्टं कुरुत"
 
-#: controls/SelectableLabel.qml:298
+#: controls/SelectableLabel.qml:300
 msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "प्रतिलिपि"
 
-#: controls/SelectableLabel.qml:311
+#: controls/SelectableLabel.qml:313
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr "All इति चिनोतु"

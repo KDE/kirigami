@@ -4,18 +4,19 @@
 # SPDX-FileCopyrightText: 2024 Johannes Obermayr <johannesobermayr@gmx.de>
 # SPDX-FileCopyrightText: 2025 Flori G <Renner03@protonmail.com>
 # SPDX-FileCopyrightText: 2026 Alexander Becker <alex-at-kde-l10n-de@freenet.de>
+# SPDX-FileCopyrightText: 2026 Philipp Kiemle <l10n.daphipz@fastmail.de>
 msgid ""
 msgstr ""
 "Project-Id-Version: libkirigami6_qt\n"
-"PO-Revision-Date: 2026-10-03 19:36+0200\n"
-"Last-Translator: Alois Spitzbart <spitz234@hotmail.com>\n"
+"PO-Revision-Date: 2026-11-29 15:06+0100\n"
+"Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.08.0\n"
+"X-Generator: Lokalize 26.08.3\n"
 "X-Qt-Contexts: true\n"
 
 #: controls/AboutItem.qml:175
@@ -134,17 +135,18 @@ msgstr "Seitenleiste öffnen"
 #: controls/ListItemDragHandle.qml:154
 msgctxt "ListItemDragHandle|"
 msgid "Reorder"
-msgstr ""
+msgstr "Neu ordnen"
 
 #: controls/ListItemDragHandle.qml:175
 msgctxt "ListItemDragHandle|"
 msgid "Press Space to start reordering this item"
 msgstr ""
+"Drücken Sie die Leertaste, um mit der Neuordnung dieses Elements zu beginnen"
 
 #: controls/ListItemDragHandle.qml:180
 msgctxt "ListItemDragHandle|"
 msgid "Arrow Up/Down keys to move"
-msgstr ""
+msgstr "Verschieben mit den Tasten „Pfeil hoch“ und „Pfeil herunter“"
 
 #: controls/LoadingPlaceholder.qml:59
 msgctxt "LoadingPlaceholder|"
@@ -214,12 +216,12 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr "Suche leeren"
 
-#: controls/SelectableLabel.qml:298
+#: controls/SelectableLabel.qml:300
 msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "Kopieren"
 
-#: controls/SelectableLabel.qml:311
+#: controls/SelectableLabel.qml:313
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr "Alles auswählen"

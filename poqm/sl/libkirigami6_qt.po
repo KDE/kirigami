@@ -216,12 +216,12 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr "Počisti iskanje"
 
-#: controls/SelectableLabel.qml:298
+#: controls/SelectableLabel.qml:300
 msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "Kopiraj"
 
-#: controls/SelectableLabel.qml:311
+#: controls/SelectableLabel.qml:313
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr "Izberi vse"

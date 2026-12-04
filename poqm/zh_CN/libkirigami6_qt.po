@@ -211,12 +211,12 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr "清除搜索内容"
 
-#: controls/SelectableLabel.qml:298
+#: controls/SelectableLabel.qml:300
 msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "复制"
 
-#: controls/SelectableLabel.qml:311
+#: controls/SelectableLabel.qml:313
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr "全部选择"

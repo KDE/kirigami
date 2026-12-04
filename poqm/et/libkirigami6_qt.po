@@ -256,7 +256,7 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr ""
 
-#: controls/SelectableLabel.qml:298
+#: controls/SelectableLabel.qml:300
 #, fuzzy
 #| msgctxt "AboutPage|"
 #| msgid "Copyright"
@@ -264,7 +264,7 @@ msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "Autoriõigus"
 
-#: controls/SelectableLabel.qml:311
+#: controls/SelectableLabel.qml:313
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr ""
