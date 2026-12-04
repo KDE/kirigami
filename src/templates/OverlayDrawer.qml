@@ -248,6 +248,8 @@ T.Drawer {
 
     z: Kirigami.OverlayZStacking.z
 
+    Accessible.role: root.modal ? Accessible.Dialog : Accessible.Pane
+
     Platform.Theme.inherit: false
     Platform.Theme.colorSet: modal ? Platform.Theme.View : Platform.Theme.Window
     Platform.Theme.onColorSetChanged: {
