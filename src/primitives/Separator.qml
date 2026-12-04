@@ -26,6 +26,7 @@ Item {
     implicitHeight: 1
     Accessible.role: Accessible.Separator
     Accessible.focusable: false
+    Accessible.ignored: true
 
     enum Weight {
         Light,
