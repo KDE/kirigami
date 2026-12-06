@@ -61,6 +61,7 @@ ecm_target_qml_sources(KirigamiControls SOURCES
     SearchField.qml
     SelectableLabel.qml
     SwipeListItem.qml
+    TimePicker.qml
     UrlButton.qml
 )
 
