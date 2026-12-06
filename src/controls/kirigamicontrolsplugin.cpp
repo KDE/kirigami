@@ -131,6 +131,7 @@ void KirigamiControlsPlugin::registerTypes(const char *uri)
     qmlRegisterType(componentUrl(u"InlineViewHeader.qml"_s), uri, 2, 0, "InlineViewHeader");
     qmlRegisterType(componentUrl(u"ContextualHelpButton.qml"_s), uri, 2, 0, "ContextualHelpButton");
     qmlRegisterType(componentUrl(u"SegmentedControl.qml"_s), uri, 2, 0, "SegmentedControl");
+    qmlRegisterType(componentUrl(u"TimePicker.qml"_s), uri, 2, 0, "TimePicker");
 }
 
 void KirigamiControlsPlugin::initializeEngine(QQmlEngine *engine, const char *uri)

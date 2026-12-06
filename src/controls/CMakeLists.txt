@@ -62,6 +62,7 @@ ecm_target_qml_sources(KirigamiControls SOURCES
     SegmentedControl.qml
     SelectableLabel.qml
     SwipeListItem.qml
+    TimePicker.qml
     UrlButton.qml
 )
 
