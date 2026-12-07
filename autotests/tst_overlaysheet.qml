@@ -80,9 +80,44 @@ TestCase {
         }
     }
 
+    Component {
+        id: dynamicContentComponent
+        Kirigami.OverlaySheet {
+            id: sheet
+            property alias contentRect: rect
+            title: "Dynamic Sheet"
+            Rectangle {
+                id: rect
+                implicitWidth: 200
+                implicitHeight: 100
+            }
+        }
+    }
+
+    Component {
+        id: emptyListViewWithFooterComponent
+        Kirigami.OverlaySheet {
+            id: sheet
+            property alias listView: view
+            title: "List Sheet"
+            footer: Rectangle {
+                implicitHeight: 40
+            }
+            ListView {
+                id: view
+                model: 0
+                delegate: Rectangle {
+                    width: ListView.view.width
+                    height: 30
+                }
+            }
+        }
+    }
+
     function setupWarningsFilter() {
-        // no nullable property access errors are allowed
+        // no nullable property access errors or binding loops are allowed
         failOnWarning(/\bnull\b/);
+        failOnWarning(/Binding loop/);
     }
 
     // Note about implicit size comparison: we don't know how much space
@@ -148,5 +183,51 @@ TestCase {
         const mouseArea = sheet.contentItem as MouseArea;
         verify(mouseArea);
         compare(mouseArea.acceptedButtons, Qt.AllButtons);
+    }
+
+    function test_dynamicContentHeight() {
+        setupWarningsFilter();
+        const sheet = createTemporaryObject(dynamicContentComponent, this);
+        verify(sheet);
+        sheet.open();
+        waitForRendering(this);
+
+        const initialHeight = sheet.implicitHeight;
+        verify(sheet.y >= Math.round(Kirigami.Units.gridUnit * 3));
+        verify(sheet.y + sheet.implicitHeight <= height);
+
+        // Growing content height used to trigger an implicitHeight <-> y binding loop
+        sheet.contentRect.implicitHeight = 250;
+        verify(sheet.implicitHeight > initialHeight);
+        verify(sheet.y >= Math.round(Kirigami.Units.gridUnit * 3));
+        verify(sheet.y + sheet.implicitHeight <= height);
+
+        // Overflowing parent height should clamp implicitHeight without exceeding parent bounds
+        sheet.contentRect.implicitHeight = 1000;
+        compare(sheet.y, Math.round(Kirigami.Units.gridUnit * 3));
+        compare(sheet.implicitHeight, height - sheet.y);
+
+        // Shrinking content height back should re-center the sheet
+        sheet.contentRect.implicitHeight = 100;
+        compare(sheet.implicitHeight, initialHeight);
+        compare(sheet.y, Math.round(Math.max(Kirigami.Units.gridUnit * 3, height / 2 - sheet.implicitHeight / 2)));
+    }
+
+    function test_emptyListViewWithFooter() {
+        setupWarningsFilter();
+        const sheet = createTemporaryObject(emptyListViewWithFooterComponent, this);
+        verify(sheet);
+        sheet.open();
+        waitForRendering(this);
+
+        compare(sheet.y, Math.round(Kirigami.Units.gridUnit * 3));
+        compare(sheet.implicitHeight, height - sheet.y);
+
+        // Populating the ListView should size the sheet to its contentHeight
+        sheet.listView.model = 3;
+        tryVerify(() => sheet.listView.contentHeight >= 90);
+        verify(sheet.implicitHeight >= 90);
+        verify(sheet.implicitHeight < height - sheet.y);
+        verify(sheet.y + sheet.implicitHeight <= height);
     }
 }

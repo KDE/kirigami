@@ -123,9 +123,8 @@ T.Popup {
         if (!parent) {
             return 0;
         }
-        const visualParentAdjust = sheetHandler.visualParent?.y ?? 0;
         const wantedPosition = parent.height / 2 - implicitHeight / 2;
-        return Math.round(Math.max(visualParentAdjust, wantedPosition, Platform.Units.gridUnit * 3));
+        return Math.round(Math.max(sheetHandler.minimumY, wantedPosition));
     }
 
     width: root.parent ? Math.min(root.parent.width, implicitWidth) : implicitWidth
@@ -142,20 +141,25 @@ T.Popup {
         }
     }
     implicitHeight: {
-        let h = parent?.height ?? 0;
+        const maxHeight = parent ? Math.max(0, parent.height - sheetHandler.minimumY) : 0;
         if (!scrollView.itemForSizeHints) {
-            return h - y;
-        } else if (scrollView.itemForSizeHints.Layout.preferredHeight > 0) {
+            return maxHeight;
+        }
+        let h = 0;
+        const flickable = scrollView.itemForSizeHints as Flickable;
+        if (scrollView.itemForSizeHints.Layout.preferredHeight > 0) {
             h = scrollView.itemForSizeHints.Layout.preferredHeight;
         } else if (scrollView.itemForSizeHints.implicitHeight > 0) {
             h = scrollView.itemForSizeHints.implicitHeight + Platform.Units.largeSpacing * 2;
-        } else if ((scrollView.itemForSizeHints as Flickable)?.contentHeight > 0) {
-            h = (scrollView.itemForSizeHints as Flickable).contentHeight + Platform.Units.largeSpacing * 2;
+        } else if (flickable && flickable.contentHeight > 0) {
+            h = flickable.contentHeight + Platform.Units.largeSpacing * 2;
+        } else if (scrollView.initialized && scrollView.itemForSizeHints === scrollView.contentItem) {
+            return parent ? maxHeight : headerItem.implicitHeight + footerParent.implicitHeight + topPadding + bottomPadding;
         } else {
             h = scrollView.itemForSizeHints.height;
         }
         h += headerItem.implicitHeight + footerParent.implicitHeight + topPadding + bottomPadding;
-        return parent ? Math.min(h, parent.height - y) : h
+        return parent ? Math.min(h, maxHeight) : h;
     }
 //END Reimplemented Properties
 
@@ -266,7 +270,7 @@ T.Popup {
                 Layout.alignment: Qt.AlignTop
                 //Layout.margins: 1
                 visible: root.header || root.showCloseButton
-                implicitHeight: Math.max(headerParent.implicitHeight, closeIcon.height)// + Platform.Units.smallSpacing * 2
+                implicitHeight: Math.max(headerParent.implicitHeight, closeIcon.implicitHeight)
                 z: 2
 
                 Rectangle {
@@ -303,7 +307,7 @@ T.Popup {
                     // vertically center it in a short header
                     readonly property bool tallHeader: parent.height > (Platform.Units.iconSizes.smallMedium + Platform.Units.largeSpacing * 2)
                     readonly property real tallHeaderMargins: Platform.Units.largeSpacing
-                    readonly property real shortHeaderMargins: Math.round((headerItem.implicitHeight - implicitHeight) / 2)
+                    readonly property real shortHeaderMargins: Math.round(Math.max(0, headerParent.implicitHeight - implicitHeight) / 2)
 
                     anchors {
                         top: parent.top
@@ -383,6 +387,9 @@ T.Popup {
         MouseArea {
             id: sheetHandler
             readonly property Item visualParent: root.parent?.contentItem ?? root.parent
+            readonly property real minimumY: root.parent
+                ? Math.round(Math.max(visualParent?.y ?? 0, Platform.Units.gridUnit * 3))
+                : 0
             x: -root.x
             y: -root.y
             z: -1
