@@ -1065,17 +1065,13 @@ QT.Control {
 
                         // Backgrounds should come from the style and can be any kind of Item; don't assume a Rectangle
                         // We don't want fading in the case of see-through backgrounds
-                        // So make sure opacity is at 1, color alpha is 1, and that it's not a gradient
+                        // So make sure opacity is at 1 and color alpha is 1
                         function hasOpaqueBackground(item: Item): bool {
                             const background = (item as QT.Control)?.background;
                             if (!background) {
                                 return false;
                             }
                             if (!background.visible || background.opacity !== 1) {
-                                return false;
-                            }
-                            // Rectangle with a gradient returns #ffffff for background.color, but can have transparent stops
-                            if (background.gradient) {
                                 return false;
                             }
                             return (background.color?.a ?? 0) === 1;
