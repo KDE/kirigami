@@ -363,7 +363,7 @@ msgctxt "OverlayDrawer|"
 msgid "Open drawer"
 msgstr ""
 
-#: templates/OverlaySheet.qml:317
+#: templates/OverlaySheet.qml:321
 #, fuzzy
 #| msgctxt "OverlayDrawer|"
 #| msgid "Close"

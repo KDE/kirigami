@@ -293,7 +293,7 @@ msgctxt "OverlayDrawer|"
 msgid "Open drawer"
 msgstr "Apri il cassetto"
 
-#: templates/OverlaySheet.qml:317
+#: templates/OverlaySheet.qml:321
 msgctxt "OverlaySheet|@action:button close dialog"
 msgid "Close"
 msgstr "Chiudi"

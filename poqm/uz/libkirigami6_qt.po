@@ -1,0 +1,303 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libkirigami6_qt\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-08-13 00:52+0000\n"
+"PO-Revision-Date: 2026-11-20 15:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Qt-Contexts: true\n"
+
+#: controls/AboutItem.qml:175
+#, qt-format
+msgctxt "AboutItem|"
+msgid "Visit %1's KDE Store page"
+msgstr "%1 ning KDE Store sahifasiga taşrif buyuriş"
+
+#: controls/AboutItem.qml:191
+#, qt-format
+msgctxt "AboutItem|"
+msgid "Send an email to %1"
+msgstr "%1 ga elektron xat yuboriş"
+
+#: controls/AboutItem.qml:232
+msgctxt "AboutItem|"
+msgid "Copyright"
+msgstr "Mualliflik huquqi"
+
+#: controls/AboutItem.qml:241
+msgctxt "AboutItem|"
+msgid "License"
+msgstr "Litsenziya"
+
+#: controls/AboutItem.qml:293
+msgctxt "AboutItem|"
+msgid "Homepage"
+msgstr "Boş sahifa"
+
+#: controls/AboutItem.qml:307
+msgctxt "AboutItem|"
+msgid "Donate"
+msgstr "Xayriya qiliş"
+
+#: controls/AboutItem.qml:321
+msgctxt "AboutItem|"
+msgid "Get Involved"
+msgstr "Iştirok etiş"
+
+#: controls/AboutItem.qml:335
+msgctxt "AboutItem|"
+msgid "Report a bug"
+msgstr "Xato haqida xabar beriş"
+
+#: controls/AboutItem.qml:346
+msgctxt "AboutItem|"
+msgid "Libraries in use"
+msgstr "Işlatilayotgan kutubxonalar"
+
+#: controls/AboutItem.qml:378
+msgctxt "AboutItem|"
+msgid "Show author photos"
+msgstr "Muallif suratlarini körsatiş"
+
+#: controls/AboutItem.qml:381
+msgctxt "AboutItem|"
+msgid "Authors"
+msgstr "Mualliflar"
+
+#: controls/AboutItem.qml:391
+msgctxt "AboutItem|"
+msgid "Credits"
+msgstr "Minnatdorçilik"
+
+#: controls/AboutItem.qml:401
+msgctxt "AboutItem|"
+msgid "Translators"
+msgstr "Tarjimonlar"
+
+#: controls/AboutPage.qml:115
+#, qt-format
+msgctxt "AboutPage|"
+msgid "About %1"
+msgstr "%1 haqida"
+
+#: controls/AbstractApplicationWindow.qml:177
+msgctxt "AbstractApplicationWindow|"
+msgid "Quit"
+msgstr "Çiqiş"
+
+#: controls/ActionToolBar.qml:209
+msgctxt "ActionToolBar|"
+msgid "More Actions"
+msgstr "Köproq amallar"
+
+#: controls/Chip.qml:45
+msgctxt "Chip|"
+msgid "Remove"
+msgstr "Olib taşlaş"
+
+#: controls/ContextDrawer.qml:65
+msgctxt "ContextDrawer|"
+msgid "Actions"
+msgstr "Amallar"
+
+#: controls/ContextualHelpButton.qml:60
+msgctxt "ContextualHelpButton|"
+msgid "Show Contextual Help"
+msgstr "Kontekstli yordamni körsatiş"
+
+#: controls/GlobalDrawer.qml:372
+msgctxt "GlobalDrawer|"
+msgid "Back"
+msgstr "Orqaga"
+
+#: controls/GlobalDrawer.qml:769
+msgctxt "GlobalDrawer|"
+msgid "Close Sidebar"
+msgstr "Yon panelni yopiş"
+
+#: controls/GlobalDrawer.qml:774
+msgctxt "GlobalDrawer|"
+msgid "Open Sidebar"
+msgstr "Yon panelni oçiş"
+
+#: controls/ListItemDragHandle.qml:154
+msgctxt "ListItemDragHandle|"
+msgid "Reorder"
+msgstr "Tartibini özgartiriş"
+
+#: controls/ListItemDragHandle.qml:175
+msgctxt "ListItemDragHandle|"
+msgid "Press Space to start reordering this item"
+msgstr "Uşbu element tartibini özgartirişni boşlaş uçun Space tugmasini bosing"
+
+#: controls/ListItemDragHandle.qml:180
+msgctxt "ListItemDragHandle|"
+msgid "Arrow Up/Down keys to move"
+msgstr "Siljitiş uçun Yuqoriga/Pastga yönaliş tugmalari"
+
+#: controls/LoadingPlaceholder.qml:59
+msgctxt "LoadingPlaceholder|"
+msgid "Loading…"
+msgstr "Yuklanmoqda…"
+
+#: controls/PasswordField.qml:44
+msgctxt "PasswordField|"
+msgid "Password"
+msgstr "Parol"
+
+#: controls/PasswordField.qml:47
+msgctxt "PasswordField|"
+msgid "Hide Password"
+msgstr "Parolni yaşiriş"
+
+#: controls/PasswordField.qml:47
+msgctxt "PasswordField|"
+msgid "Show Password"
+msgstr "Parolni körsatiş"
+
+#: controls/private/globaltoolbar/HandleButton.qml:24
+msgctxt "HandleButton|"
+msgid "Close menu"
+msgstr "Menyuni yopiş"
+
+#: controls/private/globaltoolbar/HandleButton.qml:24
+msgctxt "HandleButton|"
+msgid "Open menu"
+msgstr "Menyuni oçiş"
+
+#: controls/private/globaltoolbar/NavigationButtons.qml:102
+msgctxt "NavigationButtons|"
+msgid "Navigate Back"
+msgstr "Orqaga qaytiş"
+
+#: controls/private/globaltoolbar/NavigationButtons.qml:119
+msgctxt "NavigationButtons|"
+msgid "Navigate Forward"
+msgstr "Oldinga ötiş"
+
+#: controls/private/PrivateActionToolButton.qml:120
+#, qt-format
+msgctxt "@info:tooltip %1 is a keyboard shorcut|"
+msgid "Trigger this action with %1"
+msgstr "Uşbu amalni %1 bilan işga tuşiriş"
+
+#: controls/private/PrivateActionToolButton.qml:127
+#, qt-format
+msgctxt ""
+"@info:tooltip %1 is the tooltip of an action, %2 is its keyboard shorcut|"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: controls/SearchField.qml:89
+msgctxt "SearchField|"
+msgid "Search…"
+msgstr "Qidiriş…"
+
+#: controls/SearchField.qml:91
+msgctxt "SearchField|"
+msgid "Search"
+msgstr "Qidiriş"
+
+#: controls/SearchField.qml:101
+msgctxt "SearchField|"
+msgid "Clear search"
+msgstr "Qidiruvni tozalaş"
+
+#: controls/SelectableLabel.qml:300
+msgctxt "SelectableLabel|"
+msgid "Copy"
+msgstr "Nusxalaş"
+
+#: controls/SelectableLabel.qml:313
+msgctxt "SelectableLabel|"
+msgid "Select All"
+msgstr "Hammasini tanlaş"
+
+#: controls/UrlButton.qml:53
+#, qt-format
+msgctxt "UrlButton|@info:whatsthis"
+msgid "Open link %1"
+msgstr "%1 havolasini oçiş"
+
+#: controls/UrlButton.qml:54
+msgctxt "UrlButton|@info:whatsthis"
+msgid "Open link"
+msgstr "Havolani oçiş"
+
+#: controls/UrlButton.qml:102
+msgctxt "UrlButton|"
+msgid "Copy Link to Clipboard"
+msgstr "Havolani vaqtinça xotiraga nusxalaş"
+
+#: dialogs/DialogHeaderTopContent.qml:104
+msgctxt "DialogHeaderTopContent|@action:button close dialog"
+msgid "Close"
+msgstr "Yopiş"
+
+#: platform/settings.cpp:220
+#, qt-format
+msgctxt "Kirigami::Platform::Settings|"
+msgid "KDE Frameworks %1"
+msgstr "KDE Frameworks %1"
+
+#: platform/settings.cpp:222
+#, qt-format
+msgctxt "Kirigami::Platform::Settings|"
+msgid "The %1 windowing system"
+msgstr "%1 oyna tizimi"
+
+#: platform/settings.cpp:223
+#, qt-format
+msgctxt "Kirigami::Platform::Settings|"
+msgid "Qt %2 (built against %3)"
+msgstr "Qt %2 (%3 asosida yiğilgan)"
+
+#: templates/InlineMessage.qml:353
+msgctxt "InlineMessage|"
+msgid "Success"
+msgstr "Muvaffaqiyat"
+
+#: templates/InlineMessage.qml:355
+msgctxt "InlineMessage|"
+msgid "Warning"
+msgstr "Ogohlantiriş"
+
+#: templates/InlineMessage.qml:357
+msgctxt "InlineMessage|"
+msgid "Error"
+msgstr "Xato"
+
+#: templates/InlineMessage.qml:359
+msgctxt "InlineMessage|"
+msgid "Note"
+msgstr "Eslatma"
+
+#: templates/InlineMessage.qml:446
+msgctxt "InlineMessage|"
+msgid "Close"
+msgstr "Yopiş"
+
+#: templates/OverlayDrawer.qml:149
+msgctxt "OverlayDrawer|"
+msgid "Close drawer"
+msgstr "Tortma panelni yopiş"
+
+#: templates/OverlayDrawer.qml:155
+msgctxt "OverlayDrawer|"
+msgid "Open drawer"
+msgstr "Tortma panelni oçiş"
+
+#: templates/OverlaySheet.qml:321
+msgctxt "OverlaySheet|@action:button close dialog"
+msgid "Close"
+msgstr "Yopiş"

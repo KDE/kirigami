@@ -340,7 +340,7 @@ msgctxt "OverlayDrawer|"
 msgid "Open drawer"
 msgstr "ਦਰਾਜ ਖੋਲ੍ਹੋ"
 
-#: templates/OverlaySheet.qml:317
+#: templates/OverlaySheet.qml:321
 #, fuzzy
 #| msgctxt "PageRowGlobalToolBarUI|"
 #| msgid "Close menu"
