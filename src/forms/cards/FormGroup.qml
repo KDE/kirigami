@@ -18,7 +18,7 @@ FT.FormGroup {
 
     default property alias entries: innerLayout.data
     // remove the margins in order to not have relayouting loops
-    implicitWidth: Math.max(Platform.Units.gridUnit * 30, layout.implicitWidth - Layout.leftMargin - Layout.rightMargin)
+    implicitWidth: Math.max(Platform.Units.gridUnit * 30, layout.implicitWidth - Layout.leftMargin - Layout.rightMargin + (innerLayout.allChildrenFullWidth ? 0 : __assignedWidthForLabels) + Platform.Units.largeSpacing)
     implicitHeight: layout.implicitHeight
 
     readonly property real __maxTextLabelWidth: innerLayout.labelWidth
@@ -42,10 +42,13 @@ FT.FormGroup {
             id: innerLayout
             property real labelWidth: 0
             property real __assignedWidthForLabels: 0
+            property bool allChildrenFullWidth: true
             onImplicitWidthChanged: {
                 let w = 0;
+                allChildrenFullWidth = true
                 for (let entry of children) {
                     w = Math.max(w, entry?.__textLabelWidth ?? 0);
+                    allChildrenFullWidth = allChildrenFullWidth && entry?.fullWidth;
                 }
                 labelWidth = w;
             }

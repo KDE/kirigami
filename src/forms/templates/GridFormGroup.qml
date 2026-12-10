@@ -99,15 +99,15 @@ FormGroup {
         anchors.fill: parent
 
         property ColumnLayout parentLayout: root.parent as ColumnLayout
+        // Assumption: on flat style the background is empty
+        readonly property bool isFlat: root.background.children.length === 0
 
         spacing: Platform.Units.smallSpacing
 
         header: KC.Heading {
-            // Assumption: on flat style the background is empty
-            readonly property bool isFlat: root.background.children.length === 0
-            level: isFlat ? 3 : 5
-            leftPadding: isFlat ? 0 : Platform.Units.cornerRadius
-            horizontalAlignment: isFlat ? Text.AlignHCenter : Text.AlignLeft
+            level: layout.isFlat ? 3 : 5
+            leftPadding: layout.isFlat ? 0 : Platform.Units.cornerRadius
+            horizontalAlignment: layout.isFlat ? Text.AlignHCenter : Text.AlignLeft
             font.weight: Font.DemiBold
             visible: text.length > 0
             text: root.title

@@ -16,7 +16,7 @@ import org.kde.kirigami.forms.private.templates as FT
 FT.FormEntry {
     id: root
 
-    implicitWidth: Math.max(contentItemWrapper.implicitWidth +  Platform.Units.largeSpacing * 2, Platform.Units.gridUnit * 20 +  Platform.Units.largeSpacing * 2)
+    implicitWidth: Math.max(contentItemWrapper.implicitWidth, Platform.Units.gridUnit * 15) + Platform.Units.largeSpacing * 2
     implicitHeight: impl.implicitHeight
 
     Layout.fillWidth: true
@@ -34,7 +34,7 @@ FT.FormEntry {
             rightMargin: (Application.layoutDirection === Qt.RightToLeft ? -impl.rightPadding : -impl.leftPadding) + Platform.Units.largeSpacing
             topMargin: root.contentItem.KirigamiLayouts.FormData.buddyFor.y + root.contentItem.KirigamiLayouts.FormData.buddyFor.height/2 - label.height/2 + contentItemWrapper.y + impl.topPadding
         }
-        visible: text.length > 0 && !root.fullWidth && !(impl.formLayout?.__collapsed ?? true)
+        visible: text.length > 0 && !root.fullWidth && !(impl.formLayout?.__collapsed ?? true) && !mainLayout.gridGroup
         Primitives.MnemonicData.enabled: {
                 const buddy = root.contentItem?.KirigamiLayouts.FormData.buddyFor as Item;
                 if (buddy && buddy.enabled && buddy.visible && buddy.activeFocusOnTab) {
@@ -112,6 +112,18 @@ FT.FormEntry {
         contentItem: GridLayout {
             id: mainLayout
             readonly property real spacing: Platform.Units.mediumSpacing
+            readonly property GridFormGroup gridGroup: formGroup as GridFormGroup
+            readonly property Item formGroup: {
+                let candidate = root.parent;
+                while (candidate) {
+                    if (candidate instanceof FormGroup || candidate instanceof GridFormGroup) {
+                        return candidate;
+                    }
+                    candidate = candidate.parent
+                }
+                console.warn("Warning: FormEntry not inside a FormGroup")
+                return null
+            }
             columnSpacing: spacing
             rowSpacing: spacing
             columns: 1 + leadingItems.visible + trailingItems.visible
@@ -119,7 +131,7 @@ FT.FormEntry {
                 id: inlineLabel
                 Layout.fillWidth: true
                 Layout.columnSpan: mainLayout.columns
-                visible: text.length > 0 && (root.fullWidth || (impl.formLayout?.__collapsed ?? true))
+                visible: text.length > 0 && (root.fullWidth || (impl.formLayout?.__collapsed ?? true) || mainLayout.gridGroup)
                 text: label.Primitives.MnemonicData.richTextLabel
                 wrapMode: Text.WordWrap
                 Accessible.name: label.Primitives.MnemonicData.plainTextLabel

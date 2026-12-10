@@ -16,7 +16,8 @@ import org.kde.kirigami.forms.private.templates as FT
 FT.FormEntry {
     id: root
 
-    implicitWidth: Math.max(contentItemWrapper.implicitWidth +  Platform.Units.largeSpacing * 2, Platform.Units.gridUnit * 20 +  Platform.Units.largeSpacing * 2)
+    implicitWidth: Math.max(mainLayout.implicitWidth,
+                            Platform.Units.gridUnit * 10) + Platform.Units.largeSpacing * 2
     implicitHeight: mainLayout.implicitHeight
 
     Layout.fillWidth: true
@@ -32,7 +33,7 @@ FT.FormEntry {
             rightMargin: Platform.Units.largeSpacing
             topMargin: root.contentItem?.parent.y + root.contentItem?.KirigamiLayouts.FormData.buddyFor.y + layout.y + root.contentItem?.KirigamiLayouts.FormData.buddyFor.height/2 - label.height/2 ?? 0
         }
-        visible: (!mainLayout.formLayout?.__collapsed ?? true) && !root.fullWidth
+        visible: (!mainLayout.formLayout?.__collapsed ?? true) && !root.fullWidth && !mainLayout.gridGroup
         Primitives.MnemonicData.enabled: {
                 const buddy = root.contentItem?.KirigamiLayouts.FormData.buddyFor as Item;
                 if (buddy && buddy.enabled && buddy.visible && buddy.activeFocusOnTab) {
@@ -94,17 +95,16 @@ FT.FormEntry {
             top: parent.top
             bottom: parent.bottom
             property bool useSpaceForLabels: mainLayout.formLayout && !mainLayout.formLayout.__collapsed && !root.fullWidth && formGroup
-            leftMargin: !useSpaceForLabels || (formGroup instanceof GridFormGroup && root.x > 0) ? 0 : formGroup.__assignedWidthForLabels + Platform.Units.largeSpacing * 2
-            rightMargin: useSpaceForLabels && (formGroup instanceof GridFormGroup && root.x > 0) ? formGroup.__assignedWidthForLabels + Platform.Units.largeSpacing * 2 : 0
+            leftMargin: !useSpaceForLabels || gridGroup ? 0 : extraSpace
         }
+
+        readonly property real extraSpace: formGroup?.__assignedWidthForLabels + Platform.Units.largeSpacing * 2
+        readonly property GridFormGroup gridGroup: formGroup as GridFormGroup
 
         spacing: Platform.Units.smallSpacing
 
         readonly property Form formLayout: {
             let candidate = root.parent;
-            if (!candidate) {
-                return null;
-            }
             while (candidate) {
                 if (candidate instanceof Form) {
                     return candidate as Form;
@@ -116,9 +116,6 @@ FT.FormEntry {
         }
         readonly property Item formGroup: {
             let candidate = root.parent;
-            if (!candidate) {
-                return null;
-            }
             while (candidate) {
                 if (candidate instanceof FormGroup || candidate instanceof GridFormGroup) {
                     return candidate;
@@ -128,8 +125,6 @@ FT.FormEntry {
             console.warn("Warning: FormEntry not inside a FormGroup")
             return null
         }
-
-
 
         RowLayout {
             id: leadingItems
@@ -158,7 +153,7 @@ FT.FormEntry {
                 id: titleLabel
                 Layout.fillWidth: true
                 topPadding: Platform.Units.largeSpacing
-                visible: ((mainLayout.formLayout?.__collapsed ?? true) || root.fullWidth) && text.length > 0
+                visible: ((mainLayout.formLayout?.__collapsed ?? true) || root.fullWidth || mainLayout.gridGroup) && text.length > 0
                 text: label.Primitives.MnemonicData.richTextLabel
                 Accessible.name: label.Primitives.MnemonicData.plainTextLabel
                 Accessible.labelFor: root.contentItem

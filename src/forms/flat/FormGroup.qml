@@ -19,7 +19,7 @@ FT.FormGroup {
 
     // Don't document this, should never be used directly
     default property alias entries: innerLayout.data
-    implicitWidth: layout.implicitWidth
+    implicitWidth: layout.implicitWidth + (innerLayout.allChildrenFullWidth ? 0 : __assignedWidthForLabels)
     implicitHeight: layout.implicitHeight
 
     // Internal
@@ -56,17 +56,20 @@ FT.FormGroup {
             id: innerLayout
             Layout.fillWidth: true
             Layout.fillHeight: true
-            Layout.preferredWidth: innerLayout.implicitWidthWithInvisible + root.__assignedWidthForLabels
+            Layout.preferredWidth: innerLayout.implicitWidthWithInvisible
             Layout.preferredHeight: innerLayout.implicitHeight
             property real labelWidth: 0
             // Consider also invisible items when
             property real implicitWidthWithInvisible: 0
+            property bool allChildrenFullWidth: true
             onImplicitWidthChanged: {
                 let w = 0;
-                implicitWidthWithInvisible = 0
+                implicitWidthWithInvisible = 0;
+                allChildrenFullWidth = true;
                 for (let entry of children) {
                     w = Math.max(w, entry?.__textLabelWidth ?? 0);
-                    implicitWidthWithInvisible = Math.max(implicitWidthWithInvisible, entry.implicitWidth, entry.Layout.preferredWidth)
+                    implicitWidthWithInvisible = Math.max(implicitWidthWithInvisible, entry.implicitWidth, entry.Layout.preferredWidth);
+                    allChildrenFullWidth = allChildrenFullWidth && entry?.fullWidth;
                 }
                 labelWidth = w;
             }
