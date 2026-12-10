@@ -315,7 +315,7 @@ QQC2.Control {
             QQC2.MenuItem {
                 text: qsTr("Copy &Link Address")
                 icon.name: "edit-copy-path-symbolic"
-                visible: contextMenu.hoveredLink
+                visible: contextMenu.hoveredLink.length !== 0
                 onTriggered: {
                     KirigamiPrivate.CopyHelperPrivate.copyTextToClipboard(contextMenu.hoveredLink);
                 }
