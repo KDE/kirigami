@@ -370,15 +370,21 @@ Item {
             }
         }
 
-        QQC2.CheckBox {
-            id: remoteAvatars
-            visible: aboutItem.__hasAvatars
-            checked: aboutItem.loadAvatars
-            onToggled: aboutItem.loadAvatars = checked
-            text: qsTr("Show author photos")
-        }
         KF.FormGroup {
             title: qsTr("Authors")
+            titleActions: [
+                KC.Action {
+                    id: remoteAvatarsAction
+                    text: qsTr("Show author photos")
+                    checkable: true
+                    visible: aboutItem.__hasAvatars
+                    checked: aboutItem.loadAvatars
+                    onToggled: aboutItem.loadAvatars = checked
+                    displayComponent: QQC2.Switch {
+                        action: remoteAvatarsAction
+                    }
+                }
+            ]
             visible: repAuthors.count > 0
             Repeater {
                 id: repAuthors
