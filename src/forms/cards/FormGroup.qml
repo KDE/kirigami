@@ -28,7 +28,7 @@ FT.FormGroup {
         id: layout
         anchors.fill: parent
         property ColumnLayout parentLayout: root.parent as ColumnLayout
-        spacing: Platform.Units.smallSpacing
+        spacing: actionToolBar.actions.length === 0 ? Platform.Units.smallSpacing : 0
         implicitWidth: innerLayout.implicitWidth + __assignedWidthForLabels
 
         header: RowLayout {
@@ -41,6 +41,7 @@ FT.FormGroup {
                 text: root.title
             }
             KC.ActionToolBar {
+                id: actionToolBar
                 Layout.fillWidth: true
                 alignment: Qt.AlignRight
                 actions: root.titleActions
