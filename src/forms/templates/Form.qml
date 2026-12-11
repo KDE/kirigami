@@ -89,6 +89,16 @@ Item {
 
     onWidthChanged: layout.relayoutLabels()
 
+    Connections {
+        target: root.Forms.FormAlignmentGroup.group
+        function onFormsChanged() {
+            layout.relayoutLabels();
+            Qt.callLater(() => layout.relayoutLabels())
+        }
+    }
+
+    Forms.FormAlignmentGroup.onGroupChanged: layout.relayoutLabels();
+
     ColumnLayout {
         id: layout
         property real labelWidth: 0
@@ -118,14 +128,16 @@ Item {
                 }
             }
 
+            let twinw = 0
             if (root.Forms.FormAlignmentGroup.group) {
                 for (let form of root.Forms.FormAlignmentGroup.group.forms) {
                     if (!(form instanceof Form) || !form.visible) {
                         continue;
                     }
-                    twinImplicitWidth = Math.max(twinImplicitWidth, form.children[0]?.implicitWidth);
+                    twinw = Math.max(twinw, form.children[0]?.implicitWidth);
                 }
             }
+            twinImplicitWidth = twinw
 
             root.__collapsed = Math.max(implicitWidth, twinImplicitWidth) > root.width;
         }

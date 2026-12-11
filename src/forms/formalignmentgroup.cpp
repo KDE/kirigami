@@ -121,10 +121,10 @@ void FormAlignmentGroupAttached::setGroup(FormAlignmentGroup *group)
     }
 
     m_group = group;
+    Q_EMIT groupChanged();
 
     if (m_form && m_group) {
         group->addForm(m_form);
     }
 
-    Q_EMIT groupChanged();
 }
