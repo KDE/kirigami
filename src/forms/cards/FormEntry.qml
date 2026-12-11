@@ -72,7 +72,7 @@ FT.FormEntry {
         implicitWidth: mainLayout.implicitWidth + leftPadding + rightPadding
         // Same height for items with or without icon
         implicitHeight: Math.max(mainLayout.implicitHeight, Platform.Units.iconSizes.smallMedium) + topPadding + bottomPadding
-        padding: Platform.Units.largeSpacing
+        padding: formGroup?.background?.visible ? Platform.Units.largeSpacing : 0
 
         leftPadding: !impl.formLayout || impl.formLayout.__collapsed || root.fullWidth || Application.layoutDirection === Qt.RightToLeft
             ? padding
@@ -89,6 +89,17 @@ FT.FormEntry {
                 }
                 candidate = candidate.parent
             }
+            return null
+        }
+        readonly property Item formGroup: {
+            let candidate = root.parent;
+            while (candidate) {
+                if (candidate instanceof FormGroup || candidate instanceof GridFormGroup) {
+                    return candidate;
+                }
+                candidate = candidate.parent
+            }
+            console.warn("Warning: FormEntry not inside a FormGroup")
             return null
         }
 
@@ -147,10 +158,10 @@ FT.FormEntry {
             QQC.Control {
                 id: contentItemWrapper
 
-                leftPadding: 0
-                rightPadding: 0
-                topPadding: 0
-                bottomPadding: 0
+                leftPadding: contentItem.Layout.leftMargin
+                rightPadding: contentItem.Layout.rightMargin
+                topPadding: contentItem.Layout.topMargin
+                bottomPadding: contentItem.Layout.bottomMargin
 
                 spacing: parent.spacing // Ensure that `contentItem.parent.spacing` works
                 implicitWidth: contentItem.Layout.preferredWidth > 0 ? contentItem.Layout.preferredWidth : contentItem.implicitWidth
