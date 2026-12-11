@@ -11,7 +11,6 @@ target_link_libraries(applicationitemapp
     Qt6::Core
     Qt6::Qml
     Qt6::Quick
-    Qt6::Svg
     Qt6::Widgets
 )
 
