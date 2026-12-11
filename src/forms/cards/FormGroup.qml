@@ -29,7 +29,6 @@ FT.FormGroup {
         anchors.fill: parent
         property ColumnLayout parentLayout: root.parent as ColumnLayout
         spacing: Platform.Units.smallSpacing
-        implicitWidth: innerLayout.implicitWidth + __assignedWidthForLabels
 
         header: KC.Heading {
             level: 5
