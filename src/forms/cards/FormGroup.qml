@@ -5,6 +5,7 @@
  */
 
 import QtQuick
+import QtQuick.Controls as QQC
 import QtQuick.Layouts
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.platform as Platform
@@ -41,9 +42,16 @@ FT.FormGroup {
                 text: root.title
             }
             KC.ActionToolBar {
+                Layout.preferredHeight: Math.max(implicitHeight, buttonSpacer.implicitHeight)
                 Layout.fillWidth: true
                 alignment: Qt.AlignRight
                 actions: root.titleActions
+            }
+            //This control is purely for a size hint
+            QQC.ToolButton {
+                id: buttonSpacer
+                visible: false
+                icon.name: "go-previous"
             }
         }
         contentItem: ColumnLayout {
