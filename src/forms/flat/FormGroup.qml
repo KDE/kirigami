@@ -42,15 +42,24 @@ FT.FormGroup {
             Layout.topMargin: root.__formSpacing
             Layout.bottomMargin: root.__formSpacing
         }
-        KirigamiControls.Heading {
+        RowLayout {
             Layout.fillWidth: true
-            Layout.topMargin: root.__formSpacing
-            Layout.bottomMargin: Platform.Units.largeSpacing
-            level: 3
-            horizontalAlignment: Text.AlignHCenter
-            type: KirigamiControls.Heading.Primary
-            visible: text.length > 0
-            text: root.title
+            KirigamiControls.Heading {
+                Layout.fillWidth: true
+                Layout.topMargin: root.__formSpacing
+                Layout.bottomMargin: Platform.Units.largeSpacing
+                level: 3
+                horizontalAlignment: toolBar.actions.length === 0 ? Text.AlignHCenter : Text.AlignLeft
+                type: KirigamiControls.Heading.Primary
+                visible: text.length > 0
+                text: root.title
+            }
+            KirigamiControls.ActionToolBar {
+                id: toolBar
+                Layout.fillWidth: true
+                alignment: Qt.AlignRight
+                actions: root.titleActions
+            }
         }
         ColumnLayout {
             id: innerLayout

@@ -104,13 +104,22 @@ FormGroup {
 
         spacing: Platform.Units.smallSpacing
 
-        header: KC.Heading {
-            level: layout.isFlat ? 3 : 5
-            leftPadding: layout.isFlat ? 0 : Platform.Units.cornerRadius
-            horizontalAlignment: layout.isFlat ? Text.AlignHCenter : Text.AlignLeft
-            font.weight: Font.DemiBold
-            visible: text.length > 0
-            text: root.title
+        header: RowLayout {
+            KC.Heading {
+                Layout.fillWidth: true
+                level: layout.isFlat ? 3 : 5
+                leftPadding: layout.isFlat ? 0 : Platform.Units.cornerRadius
+                horizontalAlignment: layout.isFlat && toolbar.actions.length === 0 ? Text.AlignHCenter : Text.AlignLeft
+                font.weight: Font.DemiBold
+                visible: text.length > 0
+                text: root.title
+            }
+            KirigamiControls.ActionToolBar {
+                id: toolBar
+                Layout.fillWidth: true
+                alignment: Qt.AlignRight
+                actions: root.titleActions
+            }
         }
 
         contentItem: KC.CardsLayout {
