@@ -33,6 +33,7 @@ FT.FormGroup {
         header: RowLayout {
             width: layout.width
             KC.Heading {
+                Layout.alignment: Qt.AlignBottom
                 level: 5
                 leftPadding: Platform.Units.cornerRadius
                 font.weight: Font.DemiBold
