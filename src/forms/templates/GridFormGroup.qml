@@ -114,7 +114,7 @@ FormGroup {
                 visible: text.length > 0
                 text: root.title
             }
-            KirigamiControls.ActionToolBar {
+            KC.ActionToolBar {
                 id: toolBar
                 Layout.fillWidth: true
                 alignment: Qt.AlignRight
