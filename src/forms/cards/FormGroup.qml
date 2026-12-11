@@ -28,12 +28,13 @@ FT.FormGroup {
         id: layout
         anchors.fill: parent
         property ColumnLayout parentLayout: root.parent as ColumnLayout
-        spacing: actionToolBar.actions.length === 0 ? Platform.Units.smallSpacing : 0
+        spacing: Platform.Units.smallSpacing
         implicitWidth: innerLayout.implicitWidth + __assignedWidthForLabels
 
         header: RowLayout {
             width: layout.width
             KC.Heading {
+                Layout.alignment: Qt.AlignBottom
                 level: 5
                 leftPadding: Platform.Units.cornerRadius
                 font.weight: Font.DemiBold

@@ -102,11 +102,12 @@ FormGroup {
         // Assumption: on flat style the background is empty
         readonly property bool isFlat: root.background.children.length === 0
 
-        spacing: actionToolBar.actions.length === 0 ? Platform.Units.smallSpacing : 0
+        spacing: Platform.Units.smallSpacing
 
         header: RowLayout {
             KC.Heading {
                 Layout.fillWidth: true
+                Layout.alignment: Qt.AlignBottom
                 level: layout.isFlat ? 3 : 5
                 leftPadding: layout.isFlat ? 0 : Platform.Units.cornerRadius
                 horizontalAlignment: layout.isFlat && toolbar.actions.length === 0 ? Text.AlignHCenter : Text.AlignLeft
