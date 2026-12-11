@@ -5,6 +5,7 @@
  */
 
 import QtQuick
+import QtQuick.Templates as T
 
 /*!
   \qmltype FormGroup
@@ -77,4 +78,13 @@ Item {
       in those cases set this property to null.
       */
     property Item background
+
+    /*!
+      \brief Actions to be positioned after the title
+
+      A list of actions to be laid out after the title as buttons, usually right-aligned.
+      It's intended for a quick toolbar of actions that are global for the
+      whole group. It is suggested to never put more than 2-3 actions here.
+     */
+    property list<T.Action> titleActions
 }

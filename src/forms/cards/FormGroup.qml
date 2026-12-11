@@ -31,12 +31,20 @@ FT.FormGroup {
         spacing: Platform.Units.smallSpacing
         implicitWidth: innerLayout.implicitWidth + __assignedWidthForLabels
 
-        header: KC.Heading {
-            level: 5
-            leftPadding: Platform.Units.cornerRadius
-            font.weight: Font.DemiBold
-            visible: text.length > 0
-            text: root.title
+        header: RowLayout {
+            width: layout.width
+            KC.Heading {
+                level: 5
+                leftPadding: Platform.Units.cornerRadius
+                font.weight: Font.DemiBold
+                visible: text.length > 0
+                text: root.title
+            }
+            KC.ActionToolBar {
+                Layout.fillWidth: true
+                alignment: Qt.AlignRight
+                actions: root.titleActions
+            }
         }
         contentItem: ColumnLayout {
             id: innerLayout

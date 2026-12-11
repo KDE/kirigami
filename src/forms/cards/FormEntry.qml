@@ -147,10 +147,10 @@ FT.FormEntry {
             QQC.Control {
                 id: contentItemWrapper
 
-                leftPadding: 0
-                rightPadding: 0
-                topPadding: 0
-                bottomPadding: 0
+                leftPadding: contentItem.Layout.leftMargin
+                rightPadding: contentItem.Layout.rightMargin
+                topPadding: contentItem.Layout.topMargin
+                bottomPadding: contentItem.Layout.bottomMargin
 
                 spacing: parent.spacing // Ensure that `contentItem.parent.spacing` works
                 implicitWidth: contentItem.Layout.preferredWidth > 0 ? contentItem.Layout.preferredWidth : contentItem.implicitWidth
