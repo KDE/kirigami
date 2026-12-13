@@ -6,6 +6,7 @@
 
 import QtQuick
 import QtQuick.Controls as QQC
+import QtQuick.Window
 import org.kde.kirigami.templates as KT
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.primitives as Primitives
@@ -43,6 +44,8 @@ KT.Avatar {
         Image {
             id: avatarImage
 
+            readonly property real diameter: Math.min(width, height)
+
             anchors.fill: parent
 
             visible: status === Image.Ready
@@ -50,13 +53,21 @@ KT.Avatar {
             source: root.source
             cache: root.cache
             asynchronous: root.asynchronous
-            sourceSize: root.sourceSize
+            sourceSize {
+                width: avatarImage.diameter * Screen.devicePixelRatio
+                height: avatarImage.diameter * Screen.devicePixelRatio
+            }
 
             fillMode: Image.PreserveAspectCrop
             mipmap: true
 
+
             layer {
                 enabled: GraphicsInfo.api !== GraphicsInfo.Software
+                textureSize: Qt.size(
+                    avatarImage.diameter * Screen.devicePixelRatio,
+                    avatarImage.diameter * Screen.devicePixelRatio
+                )
                 effect: Primitives.ShadowedTexture {
                     radius: Math.min(width, height)
                 }
