@@ -43,6 +43,7 @@ FT.FormGroup {
             KC.ActionToolBar {
                 id: actionToolBar
                 Layout.fillWidth: true
+                flat: false
                 alignment: Qt.AlignRight
                 actions: root.titleActions
             }

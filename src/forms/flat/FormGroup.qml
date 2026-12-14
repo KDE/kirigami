@@ -57,6 +57,7 @@ FT.FormGroup {
             KirigamiControls.ActionToolBar {
                 id: toolBar
                 Layout.fillWidth: true
+                flat: false
                 alignment: Qt.AlignRight
                 actions: root.titleActions
             }
