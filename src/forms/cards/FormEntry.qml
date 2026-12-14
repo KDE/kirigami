@@ -16,7 +16,12 @@ import org.kde.kirigami.forms.private.templates as FT
 FT.FormEntry {
     id: root
 
-    implicitWidth: Math.max(contentItemWrapper.implicitWidth, Platform.Units.gridUnit * 15) + Platform.Units.largeSpacing * 2
+    implicitWidth: {
+        const mainRowImplicitWidth = contentItemWrapper.implicitWidth
+            + (leadingItemsLayout.visible ? leadingItemsLayout.implicitWidth + mainLayout.rowSpacing : 0)
+            + (trailingItemsLayout.visible ? trailingItemsLayout.implicitWidth + mainLayout.rowSpacing : 0)
+        return Math.max(mainRowImplicitWidth, Platform.Units.gridUnit * 15) + Platform.Units.largeSpacing * 2
+    }
     implicitHeight: impl.implicitHeight
 
     Layout.fillWidth: true
@@ -137,7 +142,7 @@ FT.FormEntry {
             }
             columnSpacing: spacing
             rowSpacing: spacing
-            columns: 1 + leadingItems.visible + trailingItems.visible
+            columns: 1 + leadingItemsLayout.visible + trailingItemsLayout.visible
             QQC.Label {
                 id: inlineLabel
                 Layout.fillWidth: true
@@ -149,7 +154,7 @@ FT.FormEntry {
                 Accessible.labelFor: root.contentItem
             }
             RowLayout {
-                id: leadingItems
+                id: leadingItemsLayout
                 Layout.rowSpan: subtitleLabel.visible ? 2 : 1
                 visible: children.length > 0 && width > 0
                 spacing: parent.spacing
@@ -176,7 +181,7 @@ FT.FormEntry {
             }
 
             RowLayout {
-                id: trailingItems
+                id: trailingItemsLayout
                 Layout.rowSpan: subtitleLabel.visible ? 2 : 1
                 Layout.minimumWidth: visible ? implicitWidth : 0
                 Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
