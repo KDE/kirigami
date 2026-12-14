@@ -124,7 +124,7 @@ endif()
 
 ecm_set_disabled_deprecation_versions(
     QT 6.2
-    KF 6.32.0
+    KF 6.33.0
 )
 
 add_compile_definitions(QT_ENABLE_STRICT_MODE_UP_TO=0x060A00) # 6.10
