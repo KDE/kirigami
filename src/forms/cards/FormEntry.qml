@@ -18,8 +18,8 @@ FT.FormEntry {
 
     implicitWidth: {
         const mainRowImplicitWidth = contentItemWrapper.implicitWidth
-            + (leadingItemsLayout.visible ? leadingItemsLayout.implicitWidth + mainLayout.rowSpacing : 0)
-            + (trailingItemsLayout.visible ? trailingItemsLayout.implicitWidth + mainLayout.rowSpacing : 0)
+            + (leadingItemsLayout.visible ? leadingItemsLayout.implicitWidth + mainLayout.spacing : 0)
+            + (trailingItemsLayout.visible ? trailingItemsLayout.implicitWidth + mainLayout.spacing : 0)
         return Math.max(mainRowImplicitWidth, Platform.Units.gridUnit * 15) + Platform.Units.largeSpacing * 2
     }
     implicitHeight: impl.implicitHeight
@@ -140,13 +140,14 @@ FT.FormEntry {
                 console.warn("Warning: FormEntry not inside a FormGroup")
                 return null
             }
-            columnSpacing: spacing
-            rowSpacing: spacing
+            columnSpacing: 0
+            rowSpacing: 0
             columns: 1 + leadingItemsLayout.visible + trailingItemsLayout.visible
             QQC.Label {
                 id: inlineLabel
                 Layout.fillWidth: true
                 Layout.columnSpan: mainLayout.columns
+                Layout.bottomMargin: (width > 0 && inlineLabel.visible) ? mainLayout.spacing : 0
                 visible: text.length > 0 && (root.fullWidth || (impl.formLayout?.__collapsed ?? true) || mainLayout.gridGroup)
                 text: label.Primitives.MnemonicData.richTextLabel
                 wrapMode: Text.WordWrap
@@ -156,7 +157,8 @@ FT.FormEntry {
             RowLayout {
                 id: leadingItemsLayout
                 Layout.rowSpan: subtitleLabel.visible ? 2 : 1
-                visible: children.length > 0 && width > 0
+                Layout.maximumWidth: children.some(child => child.visible) ? -1 : 0
+                visible: children.length > 0
                 spacing: parent.spacing
                 children: root.leadingItems
             }
@@ -175,6 +177,9 @@ FT.FormEntry {
                 Layout.preferredWidth: contentItem.Layout.preferredWidth
                 Layout.maximumWidth: contentItem.Layout.maximumWidth
 
+                Layout.leftMargin: leadingItemsLayout.width > 0 ? mainLayout.spacing : 0
+                Layout.rightMargin: trailingItemsLayout.width > 0 ? mainLayout.spacing : 0
+
                 Layout.alignment: Qt.AlignVCenter
                 visible: contentItem
                 contentItem: root.contentItem
@@ -184,8 +189,9 @@ FT.FormEntry {
                 id: trailingItemsLayout
                 Layout.rowSpan: subtitleLabel.visible ? 2 : 1
                 Layout.minimumWidth: visible ? implicitWidth : 0
+                Layout.maximumWidth: children.some(child => child.visible) ? -1 : 0
                 Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
-                visible: children.length > 0 && width > 0
+                visible: children.length > 0
                 spacing: parent.spacing
                 children: root.trailingItems
             }
@@ -193,6 +199,7 @@ FT.FormEntry {
             QQC.Label {
                 id: subtitleLabel
                 Layout.fillWidth: true
+                Layout.topMargin: mainLayout.spacing
                 visible: text.length > 0
                 color: Platform.Theme.disabledTextColor
                 text: root.subtitle
