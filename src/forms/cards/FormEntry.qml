@@ -119,7 +119,11 @@ FT.FormEntry {
             if (buddy instanceof T.AbstractButton) {
                 buddy.animateClick();
             } else if (buddy instanceof T.ComboBox) {
-                buddy.popup.open();
+                if (buddy.popup.visible) {
+                    buddy.popup.close();
+                } else {
+                    buddy.popup.open();
+                }
             }
 
             root.clicked()
