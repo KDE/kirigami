@@ -81,11 +81,14 @@ Item {
         }
     }
 
-    // we have to set height to show more than one notification
-    height: Math.min(applicationWindow().height, Platform.Units.gridUnit * 10)
-
-    implicitHeight: listView.implicitHeight
-    implicitWidth: listView.implicitWidth
+    // Only as tall and wide as the notifications: the item covers its whole box for input, so a taller
+    // box would swallow clicks around the notifications
+    height: listView.count > 0
+        ? Math.min(applicationWindow().height, Platform.Units.gridUnit * 10,
+                   listView.contentHeight + listView.topMargin + listView.bottomMargin
+                   + Platform.Units.largeSpacing)
+        : 0
+    width: listView.count > 0 ? listView.contentItem.childrenRect.width : 0
 
     Platform.Theme.inherit: false
     Platform.Theme.colorSet: Platform.Theme.Complementary
