@@ -76,6 +76,14 @@ msgctxt "AboutItem|"
 msgid "Libraries in use"
 msgstr "उपयोग किए गए संग्रह"
 
+#: controls/AboutItem.qml:374
+#, fuzzy
+#| msgctxt "AboutPage|"
+#| msgid "Authors"
+msgctxt "AboutItem|"
+msgid "Authors"
+msgstr "लेखक"
+
 #: controls/AboutItem.qml:378
 #, fuzzy
 #| msgctxt "AboutPage|"
@@ -84,15 +92,7 @@ msgctxt "AboutItem|"
 msgid "Show author photos"
 msgstr "लेखक की फोटोओं को दिखाएँ"
 
-#: controls/AboutItem.qml:381
-#, fuzzy
-#| msgctxt "AboutPage|"
-#| msgid "Authors"
-msgctxt "AboutItem|"
-msgid "Authors"
-msgstr "लेखक"
-
-#: controls/AboutItem.qml:391
+#: controls/AboutItem.qml:397
 #, fuzzy
 #| msgctxt "AboutPage|"
 #| msgid "Credits"
@@ -100,7 +100,7 @@ msgctxt "AboutItem|"
 msgid "Credits"
 msgstr "आभार सूची"
 
-#: controls/AboutItem.qml:401
+#: controls/AboutItem.qml:407
 #, fuzzy
 #| msgctxt "AboutPage|"
 #| msgid "Translators"

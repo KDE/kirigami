@@ -66,22 +66,22 @@ msgctxt "AboutItem|"
 msgid "Libraries in use"
 msgstr "İstifadə olunan kitabxana"
 
+#: controls/AboutItem.qml:374
+msgctxt "AboutItem|"
+msgid "Authors"
+msgstr "Müəlliflər"
+
 #: controls/AboutItem.qml:378
 msgctxt "AboutItem|"
 msgid "Show author photos"
 msgstr "Müəllifin fotoşəklləri"
 
-#: controls/AboutItem.qml:381
-msgctxt "AboutItem|"
-msgid "Authors"
-msgstr "Müəlliflər"
-
-#: controls/AboutItem.qml:391
+#: controls/AboutItem.qml:397
 msgctxt "AboutItem|"
 msgid "Credits"
 msgstr "Minnətdarlıq"
 
-#: controls/AboutItem.qml:401
+#: controls/AboutItem.qml:407
 msgctxt "AboutItem|"
 msgid "Translators"
 msgstr "Tərcüməçilər"

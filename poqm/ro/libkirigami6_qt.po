@@ -67,22 +67,22 @@ msgctxt "AboutItem|"
 msgid "Libraries in use"
 msgstr "Biblioteci folosite"
 
+#: controls/AboutItem.qml:374
+msgctxt "AboutItem|"
+msgid "Authors"
+msgstr "Autori"
+
 #: controls/AboutItem.qml:378
 msgctxt "AboutItem|"
 msgid "Show author photos"
 msgstr "Arată pozele autorilor"
 
-#: controls/AboutItem.qml:381
-msgctxt "AboutItem|"
-msgid "Authors"
-msgstr "Autori"
-
-#: controls/AboutItem.qml:391
+#: controls/AboutItem.qml:397
 msgctxt "AboutItem|"
 msgid "Credits"
 msgstr "Mulțumiri"
 
-#: controls/AboutItem.qml:401
+#: controls/AboutItem.qml:407
 msgctxt "AboutItem|"
 msgid "Translators"
 msgstr "Traducători"
