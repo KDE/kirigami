@@ -79,7 +79,7 @@ FT.FormGroup {
                 for (let entry of children) {
                     w = Math.max(w, entry?.__textLabelWidth ?? 0);
                     implicitWidthWithInvisible = Math.max(implicitWidthWithInvisible, entry.implicitWidth, entry.Layout.preferredWidth);
-                    allChildrenFullWidth = allChildrenFullWidth && entry?.fullWidth;
+                    allChildrenFullWidth = allChildrenFullWidth && (entry?.fullWidth ?? true);
                 }
                 labelWidth = w;
             }
