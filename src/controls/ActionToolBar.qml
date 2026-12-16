@@ -198,6 +198,12 @@ QQC2.Control {
             }
         }
 
+        groupedDelegate: KC.SegmentedControl {
+            property KC.Action kAction: KL.ToolBarLayout.action as KC.Action
+            exclusive: kAction?.autoExclusive
+            actions: kAction?.children ?? [];
+        }
+
         separatorDelegate: QQC2.ToolSeparator {}
 
         moreButton: P.PrivateActionToolButton {
