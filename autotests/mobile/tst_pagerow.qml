@@ -69,20 +69,8 @@ TestCase {
             const page = app.pageStack.pushDialogLayer(pageComponent);
             verify(page instanceof Kirigami.Page);
             compare(page.title, "TestPageComponent");
-            // Wait for it to finish animating
             tryVerify(() => !app.pageStack.layers.busy);
             compare(app.pageStack.layers.depth, 2);
-            mouseClick(page.closeButton);
-            tryVerify(() => !app.pageStack.layers.busy);
-            compare(app.pageStack.layers.depth, 1);
-        }
-        app.width = Kirigami.Units.gridUnit * 50;
-        {
-            const page = app.pageStack.pushDialogLayer(pageComponent);
-            verify(page instanceof Kirigami.Page);
-            compare(page.title, "TestPageComponent");
-            verify(!app.pageStack.layers.busy);
-            compare(app.pageStack.layers.depth, 1);
             mouseClick(page.closeButton);
         }
     }

@@ -270,62 +270,18 @@ QT.Control {
         }
         let item;
         if (Platform.Settings.isMobile) {
-            if (QQC2.ApplicationWindow.window.width > Platform.Units.gridUnit * 40) {
-                // open as a QQC2.Dialog
-                const component = pagesLogic.getMobileDialogLayerComponent();
-                const dialog = component.createObject(QQC2.Overlay.overlay, {
-                    width: Qt.binding(() => QQC2.ApplicationWindow.window.width - Platform.Units.gridUnit * 5),
-                    height: Qt.binding(() => QQC2.ApplicationWindow.window.height - Platform.Units.gridUnit * 5),
-                    x: Platform.Units.gridUnit * 2.5,
-                    y: Platform.Units.gridUnit * 2.5,
-                });
-
-                if (typeof page === "string") {
-                    // url => load component and then load item from component
-                    const component = Qt.createComponent(Qt.resolvedUrl(page));
-                    item = component.createObject(dialog.contentItem, properties);
-                    component.destroy();
-                    dialog.contentItem.contentItem = item
-                } else if (page instanceof Component) {
-                    item = page.createObject(dialog.contentItem, properties);
-                    dialog.contentItem.contentItem = item
-                } else if (page instanceof Item) {
-                    item = page;
-                    page.parent = dialog.contentItem;
-                } else if (typeof page === 'object' && typeof page.toString() === 'string') { // url
-                    const component = Qt.createComponent(page);
-                    item = component.createObject(dialog.contentItem, properties);
-                    component.destroy();
-                    dialog.contentItem.contentItem = item
-                }
-                dialog.title = Qt.binding(() => item.title);
-
-                // Pushing a PageRow is supported but without PageRow toolbar
-                if (item.globalToolBar && item.globalToolBar.style) {
-                    item.globalToolBar.style = KC.ApplicationHeaderStyle.None
-                }
-                Object.defineProperty(item, 'closeDialog', {
-                    value: function() {
-                        console.warn("Calling closeDialog is deprecated. Use Kirigami.PageStack.closeDialog instead.");
-                        dialog.close();
-                    }
-                });
-                (item as Item).KL.PageStack.closeDialog.connect(() => dialog.close());
-                dialog.open();
-            } else {
-                // open as a layer
-                if (root.globalToolBar.style !== KC.ApplicationHeaderStyle.Breadcrumb) {
-                    properties.globalToolBarStyle = root.globalToolBar.style
-                }
-                item = layers.push(page, properties);
-                item.KL.PageStack.closeDialog.connect(() => layers.pop());
-                Object.defineProperty(item, 'closeDialog', {
-                    value: function() {
-                        console.warn("Calling closeDialog is deprecated. Use Kirigami.PageStack.closeDialog instead.");
-                        layers.pop();
-                    }
-                });
+            // open as a layer
+            if (root.globalToolBar.style !== KC.ApplicationHeaderStyle.Breadcrumb) {
+                properties.globalToolBarStyle = root.globalToolBar.style
             }
+            item = layers.push(page, properties);
+            item.KL.PageStack.closeDialog.connect(() => layers.pop());
+            Object.defineProperty(item, 'closeDialog', {
+                value: function() {
+                    console.warn("Calling closeDialog is deprecated. Use Kirigami.PageStack.closeDialog instead.");
+                    layers.pop();
+                }
+            });
         } else {
             // open as a new window
             if (!("modality" in windowProperties)) {
