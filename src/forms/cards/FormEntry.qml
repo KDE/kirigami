@@ -155,7 +155,6 @@ FT.FormEntry {
                 id: inlineLabel
                 Layout.fillWidth: true
                 Layout.columnSpan: mainLayout.columns
-                Layout.bottomMargin: (width > 0 && inlineLabel.visible) ? mainLayout.spacing : 0
                 visible: text.length > 0 && (root.fullWidth || (impl.formLayout?.__collapsed ?? true))
                 text: label.Primitives.MnemonicData.richTextLabel
                 wrapMode: Text.WordWrap
@@ -207,7 +206,6 @@ FT.FormEntry {
             QQC.Label {
                 id: subtitleLabel
                 Layout.fillWidth: true
-                Layout.topMargin: mainLayout.spacing
                 visible: text.length > 0
                 color: Platform.Theme.disabledTextColor
                 text: root.subtitle
