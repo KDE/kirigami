@@ -139,8 +139,8 @@ FT.FormEntry {
             Layout.preferredWidth: contentItemWrapper.implicitWidth
             Layout.maximumWidth: contentItemWrapper.Layout.maximumWidth
 
-            Layout.leftMargin: leadingItems.visibleChildren > 0 ? 0 : -mainLayout.spacing
-            Layout.rightMargin: trailingItems.visibleChildren > 0 ? 0 : -mainLayout.spacing
+            Layout.leftMargin: leadingItems.visibleChildren.length > 0 ? 0 : -mainLayout.spacing
+            Layout.rightMargin: trailingItems.visibleChildren.length > 0 ? 0 : -mainLayout.spacing
 
             Binding {
                 readonly property bool firstEntry: root.parent?.children[0] === root
