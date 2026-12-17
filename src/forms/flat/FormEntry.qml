@@ -135,9 +135,9 @@ FT.FormEntry {
             id: layout
             spacing: parent.spacing
             Layout.fillWidth: true
-            Layout.minimumWidth: contentItemWrapper.Layout.minimumWidth
-            Layout.preferredWidth: contentItemWrapper.implicitWidth
-            Layout.maximumWidth: contentItemWrapper.Layout.maximumWidth
+            Layout.minimumWidth: contentItemWrapper.Layout.minimumWidth + (trailingItems.Layout.minimumWidth > -1 ? trailingItems.Layout.minimumWidth : 0)
+            Layout.preferredWidth: contentItemWrapper.implicitWidth + trailingItems.implicitWidth
+            Layout.maximumWidth: contentItemWrapper.Layout.maximumWidth + trailingItems.Layout.maximumWidth
 
             Layout.leftMargin: leadingItems.visibleChildren.length > 0 ? 0 : -mainLayout.spacing
             Layout.rightMargin: trailingItems.visibleChildren.length > 0 ? 0 : -mainLayout.spacing
@@ -172,7 +172,7 @@ FT.FormEntry {
 
                     spacing: parent.spacing // Ensure that `contentItem.parent.spacing` works
                     implicitWidth: contentItem?.Layout.preferredWidth > 0 ? (contentItem?.Layout.preferredWidth ?? 0) : (contentItem?.implicitWidth ?? 0)
-                    Layout.fillWidth: contentItem?.Layout.fillWidth ?? false
+                    Layout.fillWidth: (contentItem?.Layout.fillWidth ?? false) || !!(contentItem as QQC.CheckBox ?? contentItem as QQC.RadioButton ?? contentItem as QQC.Switch ?? contentItem as Text)
                     Layout.minimumWidth: contentItem?.Layout.minimumWidth ?? -1
                     Layout.maximumWidth: contentItem?.Layout.maximumWidth ?? -1
                     contentItem: root.contentItem
@@ -183,7 +183,6 @@ FT.FormEntry {
                     Layout.fillHeight: true
                     Layout.maximumHeight: Infinity
 
-                    Layout.minimumWidth: implicitWidth
                     visible: children.length > 0
                     spacing: parent.spacing
                     children: root.trailingItems
