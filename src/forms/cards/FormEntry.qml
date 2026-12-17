@@ -177,7 +177,7 @@ FT.FormEntry {
 
                 spacing: parent.spacing // Ensure that `contentItem.parent.spacing` works
                 implicitWidth: contentItem.Layout.preferredWidth > 0 ? contentItem.Layout.preferredWidth : contentItem.implicitWidth
-                Layout.fillWidth: contentItem.Layout.fillWidth
+                Layout.fillWidth: contentItem.Layout.fillWidth || !!(contentItem as QQC.CheckBox ?? contentItem as QQC.RadioButton ?? contentItem as QQC.Switch ?? contentItem as Text)
                 Layout.minimumWidth: contentItem.Layout.minimumWidth
                 Layout.preferredWidth: contentItem.Layout.preferredWidth
                 Layout.maximumWidth: contentItem.Layout.maximumWidth
