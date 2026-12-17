@@ -91,7 +91,7 @@ msgctxt "AbstractApplicationWindow|"
 msgid "Quit"
 msgstr "Esci"
 
-#: controls/ActionToolBar.qml:209
+#: controls/ActionToolBar.qml:215
 msgctxt "ActionToolBar|"
 msgid "More Actions"
 msgstr "Altre azioni"
@@ -182,12 +182,14 @@ msgid "Navigate Forward"
 msgstr "Naviga in avanti"
 
 #: controls/private/PrivateActionToolButton.qml:120
+#: controls/SegmentedControl.qml:148
 #, qt-format
 msgctxt "@info:tooltip %1 is a keyboard shorcut|"
 msgid "Trigger this action with %1"
 msgstr "Attiva questa azione con %1"
 
 #: controls/private/PrivateActionToolButton.qml:127
+#: controls/SegmentedControl.qml:155
 #, qt-format
 msgctxt ""
 "@info:tooltip %1 is the tooltip of an action, %2 is its keyboard shorcut|"

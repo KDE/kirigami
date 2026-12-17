@@ -97,7 +97,7 @@ msgctxt "AbstractApplicationWindow|"
 msgid "Quit"
 msgstr "Berhenti"
 
-#: controls/ActionToolBar.qml:209
+#: controls/ActionToolBar.qml:215
 msgctxt "ActionToolBar|"
 msgid "More Actions"
 msgstr "Aksi Selebihnya"
@@ -209,12 +209,14 @@ msgid "Navigate Forward"
 msgstr "Navigasi Maju"
 
 #: controls/private/PrivateActionToolButton.qml:120
+#: controls/SegmentedControl.qml:148
 #, qt-format
 msgctxt "@info:tooltip %1 is a keyboard shorcut|"
 msgid "Trigger this action with %1"
 msgstr ""
 
 #: controls/private/PrivateActionToolButton.qml:127
+#: controls/SegmentedControl.qml:155
 #, fuzzy, qt-format
 #| msgctxt "AboutItem|"
 #| msgid "%1 (%2)"

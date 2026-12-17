@@ -91,7 +91,7 @@ msgctxt "AbstractApplicationWindow|"
 msgid "Quit"
 msgstr "چىكىن"
 
-#: controls/ActionToolBar.qml:209
+#: controls/ActionToolBar.qml:215
 msgctxt "ActionToolBar|"
 msgid "More Actions"
 msgstr "تېخىمۇ كۆپ مەشغۇلات"
@@ -182,12 +182,14 @@ msgid "Navigate Forward"
 msgstr ""
 
 #: controls/private/PrivateActionToolButton.qml:120
+#: controls/SegmentedControl.qml:148
 #, qt-format
 msgctxt "@info:tooltip %1 is a keyboard shorcut|"
 msgid "Trigger this action with %1"
 msgstr ""
 
 #: controls/private/PrivateActionToolButton.qml:127
+#: controls/SegmentedControl.qml:155
 #, qt-format
 msgctxt ""
 "@info:tooltip %1 is the tooltip of an action, %2 is its keyboard shorcut|"
