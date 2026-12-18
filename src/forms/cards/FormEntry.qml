@@ -28,6 +28,8 @@ FT.FormEntry {
 
     hovered: impl.hovered
 
+    fullWidth: true
+
     //Internal: never rely on this
     readonly property real __textLabelWidth: root.fullWidth ? 0 : label.implicitWidth
 
