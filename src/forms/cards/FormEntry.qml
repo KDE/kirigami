@@ -117,6 +117,9 @@ FT.FormEntry {
                 return;
             }
             const buddy = root.contentItem?.KirigamiLayouts.FormData.buddyFor;
+            if (!buddy.enabled) {
+                return;
+            }
             buddy.forceActiveFocus(Qt.ShortcutFocusReason);
             if (buddy instanceof T.AbstractButton) {
                 buddy.animateClick();
