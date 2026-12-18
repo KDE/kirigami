@@ -13,6 +13,17 @@ QString ActionHelper::nativeKey(const QKeySequence &keys)
     return keys.toString();
 }
 
+QString ActionHelper::translatedKeysFromShortcut(const QVariant &shortcut)
+{
+    QKeySequence ks;
+    if (shortcut.metaType().id() == QMetaType::Int) {
+        ks = QKeySequence(static_cast<QKeySequence::StandardKey>(shortcut.toInt()));
+    } else {
+        ks = QKeySequence(shortcut.toString());
+    }
+    return ks.toString(QKeySequence::NativeText);
+}
+
 QString ActionHelper::iconName(const QIcon &icon) const
 {
     return icon.name();
