@@ -13,6 +13,7 @@ import QtQuick.Templates as T
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
 import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.primitives as Primitives
 import org.kde.kirigami.private as KP
 
 QQC2.ToolButton {
@@ -103,34 +104,33 @@ QQC2.ToolButton {
         }
     }
 
-    QQC2.ToolTip {
-        visible: control.hovered && text.length > 0 && !(control.menu && control.menu.visible) && !control.pressed && !Platform.Settings.hasTransientTouchInput
-        text: {
-            const a = control.action;
-            const ka = a as KC.Action
-            if (a) {
-                let tooltip;
-                // Use the defiend tooltip, otherwise fallback to the action's text where applicable.
-                // If the action has no text (bad!) then display the shortcut if defined. Ultimately display no tooltip in the worst case.
-                if (ka?.tooltip && KP.ActionHelper.hasUsefulToolTip(ka.tooltip, a.text)) {
-                    tooltip = ka.tooltip;
-                } else if (a.text && control.display === QQC2.Button.IconOnly) {
-                    tooltip = a.text;
-                } else if (a.shortcut) {
-                    return qsTranslate("@info:tooltip %1 is a keyboard shorcut", "Trigger this action with %1").arg(a.shortcut);
-                } else {
-                    return "";
-                }
-
-                // Add shortcut to an existing tooltip if defined.
-                if (a.shortcut) {
-                    tooltip = qsTranslate("@info:tooltip %1 is the tooltip of an action, %2 is its keyboard shorcut", "%1 (%2)").arg(tooltip).arg(a.shortcut);
-                }
-                return tooltip;
+    QQC2.ToolTip.visible: control.hovered && QQC2.ToolTip.text.length > 0 && !(control.menu && control.menu.visible) && !control.pressed && !Platform.Settings.hasTransientTouchInput
+    QQC2.ToolTip.text: {
+        const a = control.action;
+        const ka = a as KC.Action
+        if (a) {
+            let tooltip;
+            // Use the defiend tooltip, otherwise fallback to the action's text where applicable.
+            // If the action has no text (bad!) then display the shortcut if defined. Ultimately display no tooltip in the worst case.
+            if (ka?.tooltip && KP.ActionHelper.hasUsefulToolTip(ka.tooltip, a.text)) {
+                tooltip = ka.tooltip;
+            } else if (a.text && control.display === QQC2.Button.IconOnly) {
+                tooltip = a.text;
+            } else if (a.shortcut) {
+                return qsTranslate("@info:tooltip %1 is a keyboard shorcut", "Trigger this action with %1").arg(a.shortcut);
+            } else {
+                return "";
             }
-            return "";
+
+            // Add shortcut to an existing tooltip if defined.
+            if (a.shortcut) {
+                tooltip = qsTranslate("@info:tooltip %1 is the tooltip of an action, %2 is its keyboard shorcut", "%1 (%2)").arg(tooltip).arg(a.shortcut);
+            }
+            return tooltip;
         }
+        return "";
     }
+    QQC2.ToolTip.delay: Platform.Units.toolTipDelay
 
     // This will set showMenuArrow when using qqc2-desktop-style.
     Accessible.role: (control.showMenuArrow && control.menuActions.length > 0) ? Accessible.ButtonMenu : Accessible.Button
