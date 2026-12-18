@@ -261,8 +261,9 @@ Item {
             }
         }
 
-        KF.GridFormGroup {
+        KC.CardsLayout {
             id: linksGroup
+            Layout.fillWidth: true
 
             readonly property bool hasHomepage: aboutItem.aboutData.homepage.toString().length > 0
             readonly property bool hasDonate: aboutItem.donateUrl.toString().length > 0
@@ -285,60 +286,65 @@ Item {
             }
             readonly property bool hasBugUrl: bugUrl.length > 0
 
+            rowSpacing: Platform.Units.mediumSpacing
+            columnSpacing: rowSpacing
+
             visible: hasHomepage || hasDonate || hasGetInvolved || hasBugUrl
 
-            KF.FormAction {
-                action: KC.Action {
-                    icon.name: "globe-symbolic"
-                    text: qsTr("Homepage")
-                    onTriggered: {
-                        Qt.openUrlExternally(aboutItem.aboutData.homepage)
+            KF.FormGroup {
+                KF.FormAction {
+                    action: KC.Action {
+                        icon.name: "globe-symbolic"
+                        text: qsTr("Homepage")
+                        onTriggered: {
+                            Qt.openUrlExternally(aboutItem.aboutData.homepage)
+                        }
                     }
+                    triggerIcon.name: "open-link-symbolic"
+                    visible: linksGroup.hasHomepage
                 }
-                triggerIcon.name: "open-link-symbolic"
-                visible: linksGroup.hasHomepage
             }
 
-            KF.FormSeparator {}
-
-            KF.FormAction {
-                action: KC.Action {
-                    icon.name: "donate-symbolic"
-                    text: qsTr("Donate")
-                    onTriggered: {
-                        Qt.openUrlExternally(aboutItem.donateUrl + "?app=" + aboutItem.aboutData.componentName)
+            KF.FormGroup {
+                KF.FormAction {
+                    action: KC.Action {
+                        icon.name: "donate-symbolic"
+                        text: qsTr("Donate")
+                        onTriggered: {
+                            Qt.openUrlExternally(aboutItem.donateUrl + "?app=" + aboutItem.aboutData.componentName)
+                        }
                     }
+                    triggerIcon.name: "open-link-symbolic"
+                    visible: linksGroup.hasDonate
                 }
-                triggerIcon.name: "open-link-symbolic"
-                visible: linksGroup.hasDonate
             }
 
-            KF.FormSeparator {}
-
-            KF.FormAction {
-                action: KC.Action {
-                    icon.name: "applications-development-symbolic"
-                    text: qsTr("Get Involved")
-                    onTriggered: {
-                        Qt.openUrlExternally(aboutItem.getInvolvedUrl)
+            KF.FormGroup {
+                KF.FormAction {
+                    action: KC.Action {
+                        icon.name: "applications-development-symbolic"
+                        text: qsTr("Get Involved")
+                        onTriggered: {
+                            Qt.openUrlExternally(aboutItem.getInvolvedUrl)
+                        }
                     }
+                    triggerIcon.name: "open-link-symbolic"
+                    visible: linksGroup.hasGetInvolved
                 }
-                triggerIcon.name: "open-link-symbolic"
-                visible: linksGroup.hasGetInvolved
             }
 
-            KF.FormSeparator {}
-
-            KF.FormAction {
-                action: KC.Action {
-                    icon.name: "tools-report-bug-symbolic"
-                    text: qsTr("Report a bug")
-                    onTriggered: {
-                        Qt.openUrlExternally(linksGroup.bugUrl)
+            KF.FormGroup {
+                KF.FormAction {
+                    action: KC.Action {
+                        icon.name: "tools-report-bug-symbolic"
+                        text: qsTr("Report a bug")
+                        onTriggered: {
+                            Qt.openUrlExternally(linksGroup.bugUrl)
+                        }
                     }
+                    triggerIcon.name: "open-link-symbolic"
+                    visible: linksGroup.hasBugUrl
                 }
-                triggerIcon.name: "open-link-symbolic"
-                visible: linksGroup.hasBugUrl
             }
         }
 

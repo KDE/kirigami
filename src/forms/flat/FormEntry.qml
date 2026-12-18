@@ -33,7 +33,7 @@ FT.FormEntry {
             rightMargin: Platform.Units.largeSpacing
             topMargin: root.contentItem?.parent.y + root.contentItem?.KirigamiLayouts.FormData.buddyFor.y + layout.y + root.contentItem?.KirigamiLayouts.FormData.buddyFor.height/2 - label.height/2 ?? 0
         }
-        visible: (!mainLayout.formLayout?.__collapsed ?? true) && !root.fullWidth && !mainLayout.gridGroup
+        visible: (!mainLayout.formLayout?.__collapsed ?? true) && !root.fullWidth
         Primitives.MnemonicData.enabled: {
                 const buddy = root.contentItem?.KirigamiLayouts.FormData.buddyFor as Item;
                 if (buddy && buddy.enabled && buddy.visible && buddy.activeFocusOnTab) {
@@ -95,11 +95,10 @@ FT.FormEntry {
             top: parent.top
             bottom: parent.bottom
             property bool useSpaceForLabels: mainLayout.formLayout && !mainLayout.formLayout.__collapsed && !root.fullWidth && formGroup
-            leftMargin: !useSpaceForLabels || gridGroup ? 0 : extraSpace
+            leftMargin: !useSpaceForLabels ? 0 : extraSpace
         }
 
         readonly property real extraSpace: formGroup?.__assignedWidthForLabels + Platform.Units.largeSpacing * 2
-        readonly property GridFormGroup gridGroup: formGroup as GridFormGroup
 
         spacing: Platform.Units.smallSpacing
 
@@ -117,7 +116,7 @@ FT.FormEntry {
         readonly property Item formGroup: {
             let candidate = root.parent;
             while (candidate) {
-                if (candidate instanceof FormGroup || candidate instanceof GridFormGroup) {
+                if (candidate instanceof FormGroup) {
                     return candidate;
                 }
                 candidate = candidate.parent
@@ -153,7 +152,7 @@ FT.FormEntry {
                 id: titleLabel
                 Layout.fillWidth: true
                 topPadding: Platform.Units.largeSpacing
-                visible: ((mainLayout.formLayout?.__collapsed ?? true) || root.fullWidth || mainLayout.gridGroup) && text.length > 0
+                visible: ((mainLayout.formLayout?.__collapsed ?? true) || root.fullWidth) && text.length > 0
                 text: label.Primitives.MnemonicData.richTextLabel
                 Accessible.name: label.Primitives.MnemonicData.plainTextLabel
                 Accessible.labelFor: root.contentItem
@@ -173,7 +172,7 @@ FT.FormEntry {
 
                     spacing: parent.spacing // Ensure that `contentItem.parent.spacing` works
                     implicitWidth: contentItem?.Layout.preferredWidth > 0 ? (contentItem?.Layout.preferredWidth ?? 0) : (contentItem?.implicitWidth ?? 0)
-                    Layout.fillWidth: mainLayout.formGroup instanceof GridFormGroup || (contentItem?.Layout.fillWidth ?? false)
+                    Layout.fillWidth: contentItem?.Layout.fillWidth ?? false
                     Layout.minimumWidth: contentItem?.Layout.minimumWidth ?? -1
                     Layout.maximumWidth: contentItem?.Layout.maximumWidth ?? -1
                     contentItem: root.contentItem

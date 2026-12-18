@@ -39,7 +39,7 @@ FT.FormEntry {
             rightMargin: (Application.layoutDirection === Qt.RightToLeft ? -impl.rightPadding : -impl.leftPadding) + Platform.Units.largeSpacing
             topMargin: root.contentItem.KirigamiLayouts.FormData.buddyFor.y + root.contentItem.KirigamiLayouts.FormData.buddyFor.height/2 - label.height/2 + contentItemWrapper.y + impl.topPadding
         }
-        visible: text.length > 0 && !root.fullWidth && !(impl.formLayout?.__collapsed ?? true) && !mainLayout.gridGroup
+        visible: text.length > 0 && !root.fullWidth && !(impl.formLayout?.__collapsed ?? true)
         Primitives.MnemonicData.enabled: {
                 const buddy = root.contentItem?.KirigamiLayouts.FormData.buddyFor as Item;
                 if (buddy && buddy.enabled && buddy.visible && buddy.activeFocusOnTab) {
@@ -99,7 +99,7 @@ FT.FormEntry {
         readonly property Item formGroup: {
             let candidate = root.parent;
             while (candidate) {
-                if (candidate instanceof FormGroup || candidate instanceof GridFormGroup) {
+                if (candidate instanceof FormGroup) {
                     return candidate;
                 }
                 candidate = candidate.parent
@@ -132,11 +132,10 @@ FT.FormEntry {
         contentItem: GridLayout {
             id: mainLayout
             readonly property real spacing: Platform.Units.mediumSpacing
-            readonly property GridFormGroup gridGroup: formGroup as GridFormGroup
             readonly property Item formGroup: {
                 let candidate = root.parent;
                 while (candidate) {
-                    if (candidate instanceof FormGroup || candidate instanceof GridFormGroup) {
+                    if (candidate instanceof FormGroup) {
                         return candidate;
                     }
                     candidate = candidate.parent
@@ -152,7 +151,7 @@ FT.FormEntry {
                 Layout.fillWidth: true
                 Layout.columnSpan: mainLayout.columns
                 Layout.bottomMargin: (width > 0 && inlineLabel.visible) ? mainLayout.spacing : 0
-                visible: text.length > 0 && (root.fullWidth || (impl.formLayout?.__collapsed ?? true) || mainLayout.gridGroup)
+                visible: text.length > 0 && (root.fullWidth || (impl.formLayout?.__collapsed ?? true))
                 text: label.Primitives.MnemonicData.richTextLabel
                 wrapMode: Text.WordWrap
                 Accessible.name: label.Primitives.MnemonicData.plainTextLabel
