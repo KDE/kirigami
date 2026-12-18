@@ -13,6 +13,7 @@ import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.primitives as Primitives
 import org.kde.kirigami.layouts as KL
 import org.kde.kirigami.templates as KT
+import org.kde.kirigami.private as KP
 
 KT.SegmentedControl {
     id: root
@@ -145,14 +146,14 @@ KT.SegmentedControl {
                         } else if (a.text && button.display === QQC.Button.IconOnly) {
                             tooltip = a.text;
                         } else if (a.shortcut) {
-                            return qsTranslate("@info:tooltip %1 is a keyboard shorcut", "Trigger this action with %1").arg(a.shortcut);
+                            return qsTranslate("@info:tooltip %1 is a keyboard shorcut", "Trigger this action with %1").arg(KP.ActionHelper.translatedKeysFromShortcut(a.shortcut));
                         } else {
                             return "";
                         }
 
                         // Add shortcut to an existing tooltip if defined.
                         if (a.shortcut) {
-                            tooltip = qsTranslate("@info:tooltip %1 is the tooltip of an action, %2 is its keyboard shorcut", "%1 (%2)").arg(tooltip).arg(a.shortcut);
+                            tooltip = qsTranslate("@info:tooltip %1 is the tooltip of an action, %2 is its keyboard shorcut", "%1 (%2)").arg(tooltip).arg(KP.ActionHelper.translatedKeysFromShortcut(a.shortcut));
                         }
                         return tooltip;
                     }
