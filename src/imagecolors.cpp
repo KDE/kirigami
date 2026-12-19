@@ -297,7 +297,7 @@ void ImageColors::positionColorMP(const decltype(ImageData::m_samples) &samples,
     // Split the whole samples into multiple parts
     const int numSamplesPerThread = samples.size() / numCore;
     std::vector<decltype(ImageData::m_clusters)> tempClusters(numCore, decltype(ImageData::m_clusters){});
-#pragma omp parallel for
+#pragma omp parallel for num_threads(numCore)
     for (int i = 0; i < numCore; ++i) {
         const auto beginIt = std::next(samples.begin(), numSamplesPerThread * i);
         const auto endIt = i < numCore - 1 ? std::next(samples.begin(), numSamplesPerThread * (i + 1)) : samples.end();
@@ -349,8 +349,9 @@ ImageData ImageColors::generatePalette(const QImage &sourceImage)
     imageData.m_samples.clear();
 
 #if HAVE_OpenMP
-    static const int numCore = std::min(8, omp_get_num_procs());
-    omp_set_num_threads(numCore);
+    // For small images, threads cost more than they save and make the result depend on their timing
+    const bool isSmall = sourceImage.width() * sourceImage.height() < 65536 /* 256^2 */;
+    const int numCore = isSmall ? 1 : std::min(8, omp_get_num_procs());
 #else
     constexpr int numCore = 1;
 #endif
@@ -359,7 +360,7 @@ ImageData ImageColors::generatePalette(const QImage &sourceImage)
     int b = 0;
     int c = 0;
 
-#pragma omp parallel for collapse(2) reduction(+ : r) reduction(+ : g) reduction(+ : b) reduction(+ : c)
+#pragma omp parallel for num_threads(numCore) collapse(2) reduction(+ : r) reduction(+ : g) reduction(+ : b) reduction(+ : c)
     for (int x = 0; x < sourceImage.width(); ++x) {
         for (int y = 0; y < sourceImage.height(); ++y) {
             const QColor sampleColor = sourceImage.pixelColor(x, y);
@@ -396,7 +397,7 @@ ImageData ImageColors::generatePalette(const QImage &sourceImage)
             ? sourceImage.scaled(256, 256, Qt::KeepAspectRatio, Qt::SmoothTransformation)
             : sourceImage;
 
-#pragma omp parallel for collapse(2) reduction(+ : r) reduction(+ : g) reduction(+ : b) reduction(+ : c)
+#pragma omp parallel for num_threads(numCore) collapse(2) reduction(+ : r) reduction(+ : g) reduction(+ : b) reduction(+ : c)
         for (int x = 0; x < fallbackImage.width(); ++x) {
             for (int y = 0; y < fallbackImage.height(); ++y) {
                 const QColor sampleColor = fallbackImage.pixelColor(x, y);
@@ -424,7 +425,7 @@ ImageData ImageColors::generatePalette(const QImage &sourceImage)
     imageData.m_average = QColor(r / c, g / c, b / c, 255);
 
     for (int iteration = 0; iteration < 5; ++iteration) {
-#pragma omp parallel for private(r, g, b, c)
+#pragma omp parallel for num_threads(numCore) private(r, g, b, c)
         for (int i = 0; i < imageData.m_clusters.size(); ++i) {
             auto &stat = imageData.m_clusters[i];
             r = 0;
@@ -490,7 +491,7 @@ ImageData ImageColors::generatePalette(const QImage &sourceImage)
 
     bool first = true;
 
-#pragma omp parallel for ordered
+#pragma omp parallel for num_threads(numCore) ordered
     for (int i = 0; i < imageData.m_clusters.size(); ++i) {
         const auto &stat = imageData.m_clusters[i];
         const QColor color(stat.centroid);
