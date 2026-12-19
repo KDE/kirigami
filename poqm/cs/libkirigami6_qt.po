@@ -37,47 +37,47 @@ msgctxt "AboutItem|"
 msgid "License"
 msgstr "Licence"
 
-#: controls/AboutItem.qml:293
+#: controls/AboutItem.qml:298
 msgctxt "AboutItem|"
 msgid "Homepage"
 msgstr "Domovská stránka"
 
-#: controls/AboutItem.qml:307
+#: controls/AboutItem.qml:312
 msgctxt "AboutItem|"
 msgid "Donate"
 msgstr "Přispět"
 
-#: controls/AboutItem.qml:321
+#: controls/AboutItem.qml:326
 msgctxt "AboutItem|"
 msgid "Get Involved"
 msgstr "Zapojte se"
 
-#: controls/AboutItem.qml:335
+#: controls/AboutItem.qml:340
 msgctxt "AboutItem|"
 msgid "Report a bug"
 msgstr "Nahlásit chybu"
 
-#: controls/AboutItem.qml:346
+#: controls/AboutItem.qml:352
 msgctxt "AboutItem|"
 msgid "Libraries in use"
 msgstr "Použité knihovny"
 
-#: controls/AboutItem.qml:374
+#: controls/AboutItem.qml:380
 msgctxt "AboutItem|"
 msgid "Authors"
 msgstr "Autoři"
 
-#: controls/AboutItem.qml:378
+#: controls/AboutItem.qml:384
 msgctxt "AboutItem|"
 msgid "Show author photos"
 msgstr "Zobrazit fotografie autora"
 
-#: controls/AboutItem.qml:397
+#: controls/AboutItem.qml:403
 msgctxt "AboutItem|"
 msgid "Credits"
 msgstr "Poděkování"
 
-#: controls/AboutItem.qml:407
+#: controls/AboutItem.qml:413
 msgctxt "AboutItem|"
 msgid "Translators"
 msgstr "Překladatelé"

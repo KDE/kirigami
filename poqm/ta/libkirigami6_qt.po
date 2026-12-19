@@ -35,47 +35,47 @@ msgctxt "AboutItem|"
 msgid "License"
 msgstr "உரிமம்"
 
-#: controls/AboutItem.qml:293
+#: controls/AboutItem.qml:298
 msgctxt "AboutItem|"
 msgid "Homepage"
 msgstr "முகப்புப்பக்கம்"
 
-#: controls/AboutItem.qml:307
+#: controls/AboutItem.qml:312
 msgctxt "AboutItem|"
 msgid "Donate"
 msgstr "நன்கொடை அளிப்பது"
 
-#: controls/AboutItem.qml:321
+#: controls/AboutItem.qml:326
 msgctxt "AboutItem|"
 msgid "Get Involved"
 msgstr "பங்களிப்பது"
 
-#: controls/AboutItem.qml:335
+#: controls/AboutItem.qml:340
 msgctxt "AboutItem|"
 msgid "Report a bug"
 msgstr "பிழையைத் தெரிவிப்பது"
 
-#: controls/AboutItem.qml:346
+#: controls/AboutItem.qml:352
 msgctxt "AboutItem|"
 msgid "Libraries in use"
 msgstr "பயன்படுத்தும் நிரலகங்கள்"
 
-#: controls/AboutItem.qml:374
+#: controls/AboutItem.qml:380
 msgctxt "AboutItem|"
 msgid "Authors"
 msgstr "இயற்றியவர்கள்"
 
-#: controls/AboutItem.qml:378
+#: controls/AboutItem.qml:384
 msgctxt "AboutItem|"
 msgid "Show author photos"
 msgstr "இயற்றியவர்களின் படங்களைக் காட்டு"
 
-#: controls/AboutItem.qml:397
+#: controls/AboutItem.qml:403
 msgctxt "AboutItem|"
 msgid "Credits"
 msgstr "நன்றி"
 
-#: controls/AboutItem.qml:407
+#: controls/AboutItem.qml:413
 msgctxt "AboutItem|"
 msgid "Translators"
 msgstr "மொழிபெயர்ப்பாளர்கள்"

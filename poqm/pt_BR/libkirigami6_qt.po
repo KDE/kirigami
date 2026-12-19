@@ -45,47 +45,47 @@ msgctxt "AboutItem|"
 msgid "License"
 msgstr "Licença"
 
-#: controls/AboutItem.qml:293
+#: controls/AboutItem.qml:298
 msgctxt "AboutItem|"
 msgid "Homepage"
 msgstr "Página inicial"
 
-#: controls/AboutItem.qml:307
+#: controls/AboutItem.qml:312
 msgctxt "AboutItem|"
 msgid "Donate"
 msgstr "Doar"
 
-#: controls/AboutItem.qml:321
+#: controls/AboutItem.qml:326
 msgctxt "AboutItem|"
 msgid "Get Involved"
 msgstr "Participe"
 
-#: controls/AboutItem.qml:335
+#: controls/AboutItem.qml:340
 msgctxt "AboutItem|"
 msgid "Report a bug"
 msgstr "Relate um bug"
 
-#: controls/AboutItem.qml:346
+#: controls/AboutItem.qml:352
 msgctxt "AboutItem|"
 msgid "Libraries in use"
 msgstr "Bibliotecas em uso"
 
-#: controls/AboutItem.qml:374
+#: controls/AboutItem.qml:380
 msgctxt "AboutItem|"
 msgid "Authors"
 msgstr "Autores"
 
-#: controls/AboutItem.qml:378
+#: controls/AboutItem.qml:384
 msgctxt "AboutItem|"
 msgid "Show author photos"
 msgstr "Mostrar as fotos dos autores"
 
-#: controls/AboutItem.qml:397
+#: controls/AboutItem.qml:403
 msgctxt "AboutItem|"
 msgid "Credits"
 msgstr "Créditos"
 
-#: controls/AboutItem.qml:407
+#: controls/AboutItem.qml:413
 msgctxt "AboutItem|"
 msgid "Translators"
 msgstr "Tradutores"

@@ -44,27 +44,27 @@ msgctxt "AboutItem|"
 msgid "License"
 msgstr "Litsents:"
 
-#: controls/AboutItem.qml:293
+#: controls/AboutItem.qml:298
 msgctxt "AboutItem|"
 msgid "Homepage"
 msgstr ""
 
-#: controls/AboutItem.qml:307
+#: controls/AboutItem.qml:312
 msgctxt "AboutItem|"
 msgid "Donate"
 msgstr ""
 
-#: controls/AboutItem.qml:321
+#: controls/AboutItem.qml:326
 msgctxt "AboutItem|"
 msgid "Get Involved"
 msgstr ""
 
-#: controls/AboutItem.qml:335
+#: controls/AboutItem.qml:340
 msgctxt "AboutItem|"
 msgid "Report a bug"
 msgstr ""
 
-#: controls/AboutItem.qml:346
+#: controls/AboutItem.qml:352
 #, fuzzy
 #| msgctxt "AboutPage|"
 #| msgid "Libraries in use"
@@ -72,7 +72,7 @@ msgctxt "AboutItem|"
 msgid "Libraries in use"
 msgstr "Kasutatavad teegid"
 
-#: controls/AboutItem.qml:374
+#: controls/AboutItem.qml:380
 #, fuzzy
 #| msgctxt "AboutPage|"
 #| msgid "Authors"
@@ -80,12 +80,12 @@ msgctxt "AboutItem|"
 msgid "Authors"
 msgstr "Autorid"
 
-#: controls/AboutItem.qml:378
+#: controls/AboutItem.qml:384
 msgctxt "AboutItem|"
 msgid "Show author photos"
 msgstr ""
 
-#: controls/AboutItem.qml:397
+#: controls/AboutItem.qml:403
 #, fuzzy
 #| msgctxt "AboutPage|"
 #| msgid "Credits"
@@ -93,7 +93,7 @@ msgctxt "AboutItem|"
 msgid "Credits"
 msgstr "Tunnustus"
 
-#: controls/AboutItem.qml:407
+#: controls/AboutItem.qml:413
 #, fuzzy
 #| msgctxt "AboutPage|"
 #| msgid "Translators"

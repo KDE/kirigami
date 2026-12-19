@@ -38,22 +38,22 @@ msgctxt "AboutItem|"
 msgid "License"
 msgstr "Άδεια χρήσης:"
 
-#: controls/AboutItem.qml:293
+#: controls/AboutItem.qml:298
 msgctxt "AboutItem|"
 msgid "Homepage"
 msgstr ""
 
-#: controls/AboutItem.qml:307
+#: controls/AboutItem.qml:312
 msgctxt "AboutItem|"
 msgid "Donate"
 msgstr ""
 
-#: controls/AboutItem.qml:321
+#: controls/AboutItem.qml:326
 msgctxt "AboutItem|"
 msgid "Get Involved"
 msgstr "Ασχοληθείτε"
 
-#: controls/AboutItem.qml:335
+#: controls/AboutItem.qml:340
 #, fuzzy
 #| msgctxt "AboutPage|"
 #| msgid "Report Bug…"
@@ -61,27 +61,27 @@ msgctxt "AboutItem|"
 msgid "Report a bug"
 msgstr "Αναφορά σφάλματος…"
 
-#: controls/AboutItem.qml:346
+#: controls/AboutItem.qml:352
 msgctxt "AboutItem|"
 msgid "Libraries in use"
 msgstr "Βιβλιοθήκες σε χρήση"
 
-#: controls/AboutItem.qml:374
+#: controls/AboutItem.qml:380
 msgctxt "AboutItem|"
 msgid "Authors"
 msgstr "Συγγραφείς"
 
-#: controls/AboutItem.qml:378
+#: controls/AboutItem.qml:384
 msgctxt "AboutItem|"
 msgid "Show author photos"
 msgstr "Εμφάνιση φωτογραφιών συγγραφέων"
 
-#: controls/AboutItem.qml:397
+#: controls/AboutItem.qml:403
 msgctxt "AboutItem|"
 msgid "Credits"
 msgstr "Ευχαριστίες"
 
-#: controls/AboutItem.qml:407
+#: controls/AboutItem.qml:413
 msgctxt "AboutItem|"
 msgid "Translators"
 msgstr "Μεταφραστές"
