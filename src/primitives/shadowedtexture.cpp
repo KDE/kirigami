@@ -41,9 +41,7 @@ void ShadowedTexture::setSource(QQuickItem *newSource)
         m_source->setParentItem(this);
     }
 
-    if (!isSoftwareRendering()) {
-        update();
-    }
+    update();
     Q_EMIT sourceChanged();
 }
 
@@ -71,6 +69,8 @@ QSGNode *ShadowedTexture::updatePaintNode(QSGNode *node, QQuickItem::UpdatePaint
 
         if (m_source) {
             rectangleNode->setTextureProvider(m_source->textureProvider());
+        } else {
+            rectangleNode->setTextureProvider(nullptr);
         }
 
         return rectangleNode;
