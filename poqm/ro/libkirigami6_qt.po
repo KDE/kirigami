@@ -218,12 +218,20 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr "Șterge căutarea"
 
-#: controls/SelectableLabel.qml:300
+#: controls/SelectableLabel.qml:305
 msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "Copiază"
 
-#: controls/SelectableLabel.qml:313
+#: controls/SelectableLabel.qml:316
+#, fuzzy
+#| msgctxt "UrlButton|"
+#| msgid "Copy link address"
+msgctxt "SelectableLabel|"
+msgid "Copy &Link Address"
+msgstr "Copiază adresa legăturii"
+
+#: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr "Selectează tot"
@@ -357,10 +365,6 @@ msgstr "Închide"
 #~ msgctxt "ToolBarApplicationHeader|"
 #~ msgid "More Actions"
 #~ msgstr "Acțiuni suplimentare"
-
-#~ msgctxt "UrlButton|"
-#~ msgid "Copy link address"
-#~ msgstr "Copiază adresa legăturii"
 
 #, fuzzy
 #~| msgctxt "AboutPage|"

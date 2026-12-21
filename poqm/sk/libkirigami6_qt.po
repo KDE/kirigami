@@ -216,12 +216,20 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr "Vymazať hľadanie"
 
-#: controls/SelectableLabel.qml:300
+#: controls/SelectableLabel.qml:305
 msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "Kopírovať"
 
-#: controls/SelectableLabel.qml:313
+#: controls/SelectableLabel.qml:316
+#, fuzzy
+#| msgctxt "UrlButton|"
+#| msgid "Copy link address"
+msgctxt "SelectableLabel|"
+msgid "Copy &Link Address"
+msgstr "Skopírovať adresu odkazu"
+
+#: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr "Vybrať všetko"
@@ -354,10 +362,6 @@ msgstr "Zatvoriť"
 #~ msgctxt "ToolBarApplicationHeader|"
 #~ msgid "More Actions"
 #~ msgstr "Viac akcií"
-
-#~ msgctxt "UrlButton|"
-#~ msgid "Copy link address"
-#~ msgstr "Skopírovať adresu odkazu"
 
 #, fuzzy
 #~ msgctxt "AboutItem|"

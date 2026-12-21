@@ -218,12 +218,20 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr "Спорожнити поле пошуку"
 
-#: controls/SelectableLabel.qml:300
+#: controls/SelectableLabel.qml:305
 msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "Копіювати"
 
-#: controls/SelectableLabel.qml:313
+#: controls/SelectableLabel.qml:316
+#, fuzzy
+#| msgctxt "UrlButton|"
+#| msgid "Copy link address"
+msgctxt "SelectableLabel|"
+msgid "Copy &Link Address"
+msgstr "Копіювати адресу посилання"
+
+#: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr "Вибрати все"
@@ -354,10 +362,6 @@ msgstr "Закрити"
 #~ msgctxt "ToolBarApplicationHeader|"
 #~ msgid "More Actions"
 #~ msgstr "Інші дії"
-
-#~ msgctxt "UrlButton|"
-#~ msgid "Copy link address"
-#~ msgstr "Копіювати адресу посилання"
 
 #~ msgctxt "LoadingPlaceholder|"
 #~ msgid "Still loading, please wait."

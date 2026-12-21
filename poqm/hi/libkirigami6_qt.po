@@ -260,7 +260,7 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr ""
 
-#: controls/SelectableLabel.qml:300
+#: controls/SelectableLabel.qml:305
 #, fuzzy
 #| msgctxt "AboutPage|"
 #| msgid "Copyright"
@@ -268,7 +268,15 @@ msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "सर्वाधिकार"
 
-#: controls/SelectableLabel.qml:313
+#: controls/SelectableLabel.qml:316
+#, fuzzy
+#| msgctxt "UrlButton|"
+#| msgid "Copy link address"
+msgctxt "SelectableLabel|"
+msgid "Copy &Link Address"
+msgstr "लिंक पता नक़ल करें"
+
+#: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr ""
@@ -425,10 +433,6 @@ msgstr "बंद करें"
 #~ msgctxt "ToolBarApplicationHeader|"
 #~ msgid "More Actions"
 #~ msgstr "अधिक क्रियाएँ"
-
-#~ msgctxt "UrlButton|"
-#~ msgid "Copy link address"
-#~ msgstr "लिंक पता नक़ल करें"
 
 #, fuzzy
 #~| msgctxt "AboutPage|"

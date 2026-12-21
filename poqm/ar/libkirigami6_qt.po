@@ -213,12 +213,20 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr "مسح سجل البحث"
 
-#: controls/SelectableLabel.qml:300
+#: controls/SelectableLabel.qml:305
 msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "انسخ"
 
-#: controls/SelectableLabel.qml:313
+#: controls/SelectableLabel.qml:316
+#, fuzzy
+#| msgctxt "UrlButton|"
+#| msgid "Copy link address"
+msgctxt "SelectableLabel|"
+msgid "Copy &Link Address"
+msgstr "انسخ عنوان الوصلة"
+
+#: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr "حدّد الكلّ"
@@ -349,10 +357,6 @@ msgstr "أغلق"
 #~ msgctxt "ToolBarApplicationHeader|"
 #~ msgid "More Actions"
 #~ msgstr "إجراءات أخرى"
-
-#~ msgctxt "UrlButton|"
-#~ msgid "Copy link address"
-#~ msgstr "انسخ عنوان الوصلة"
 
 #, fuzzy
 #~| msgctxt "AboutPage|"

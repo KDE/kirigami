@@ -240,7 +240,7 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr ""
 
-#: controls/SelectableLabel.qml:300
+#: controls/SelectableLabel.qml:305
 #, fuzzy
 #| msgctxt "AboutItem|"
 #| msgid "Copyright"
@@ -248,7 +248,15 @@ msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "Müəllif hüquqları"
 
-#: controls/SelectableLabel.qml:313
+#: controls/SelectableLabel.qml:316
+#, fuzzy
+#| msgctxt "UrlButton|"
+#| msgid "Copy link address"
+msgctxt "SelectableLabel|"
+msgid "Copy &Link Address"
+msgstr "Keçid ünvanını kopyalamaq"
+
+#: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr ""
@@ -400,10 +408,6 @@ msgstr "Bağlamaq"
 #~ msgctxt "ToolBarApplicationHeader|"
 #~ msgid "More Actions"
 #~ msgstr "Bir çox işlər"
-
-#~ msgctxt "UrlButton|"
-#~ msgid "Copy link address"
-#~ msgstr "Keçid ünvanını kopyalamaq"
 
 #~ msgctxt "AboutItem|"
 #~ msgid "(%1)"

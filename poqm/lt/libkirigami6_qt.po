@@ -212,12 +212,20 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr "Išvalyti paiešką"
 
-#: controls/SelectableLabel.qml:300
+#: controls/SelectableLabel.qml:305
 msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "Kopijuoti"
 
-#: controls/SelectableLabel.qml:313
+#: controls/SelectableLabel.qml:316
+#, fuzzy
+#| msgctxt "UrlButton|"
+#| msgid "Copy link address"
+msgctxt "SelectableLabel|"
+msgid "Copy &Link Address"
+msgstr "Kopijuoti nuorodos adresą"
+
+#: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr "Žymėti viską"
@@ -323,10 +331,6 @@ msgstr "Užverti"
 #~ msgctxt "ToolBarApplicationHeader|"
 #~ msgid "More Actions"
 #~ msgstr "Daugiau veiksmų"
-
-#~ msgctxt "UrlButton|"
-#~ msgid "Copy link address"
-#~ msgstr "Kopijuoti nuorodos adresą"
 
 #~ msgctxt "SearchField|"
 #~ msgid "Search..."

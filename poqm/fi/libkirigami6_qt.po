@@ -212,12 +212,20 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr "Tyhjennä haku"
 
-#: controls/SelectableLabel.qml:300
+#: controls/SelectableLabel.qml:305
 msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "Kopioi"
 
-#: controls/SelectableLabel.qml:313
+#: controls/SelectableLabel.qml:316
+#, fuzzy
+#| msgctxt "UrlButton|"
+#| msgid "Copy link address"
+msgctxt "SelectableLabel|"
+msgid "Copy &Link Address"
+msgstr "Kopioi linkin osoite"
+
+#: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr "Valitse kaikki"
@@ -348,10 +356,6 @@ msgstr "Sulje"
 #~ msgctxt "ToolBarApplicationHeader|"
 #~ msgid "More Actions"
 #~ msgstr "Lisää toimintoja"
-
-#~ msgctxt "UrlButton|"
-#~ msgid "Copy link address"
-#~ msgstr "Kopioi linkin osoite"
 
 #~ msgctxt "SearchField|"
 #~ msgid "Search..."

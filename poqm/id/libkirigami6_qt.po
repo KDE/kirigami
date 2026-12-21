@@ -240,7 +240,7 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr ""
 
-#: controls/SelectableLabel.qml:300
+#: controls/SelectableLabel.qml:305
 #, fuzzy
 #| msgctxt "AboutItem|"
 #| msgid "Copyright"
@@ -248,7 +248,15 @@ msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "Hak Cipta"
 
-#: controls/SelectableLabel.qml:313
+#: controls/SelectableLabel.qml:316
+#, fuzzy
+#| msgctxt "UrlButton|"
+#| msgid "Copy link address"
+msgctxt "SelectableLabel|"
+msgid "Copy &Link Address"
+msgstr "Salin alamat tautan"
+
+#: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr ""
@@ -397,10 +405,6 @@ msgstr "Tutup penggambar"
 #~ msgctxt "ToolBarApplicationHeader|"
 #~ msgid "More Actions"
 #~ msgstr "Aksi Selebihnya"
-
-#~ msgctxt "UrlButton|"
-#~ msgid "Copy link address"
-#~ msgstr "Salin alamat tautan"
 
 #~ msgctxt "SearchField|"
 #~ msgid "Search..."

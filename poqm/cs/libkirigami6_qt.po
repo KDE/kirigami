@@ -213,12 +213,17 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr "Vymazat hledání"
 
-#: controls/SelectableLabel.qml:300
+#: controls/SelectableLabel.qml:305
 msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "Kopírovat"
 
-#: controls/SelectableLabel.qml:313
+#: controls/SelectableLabel.qml:316
+msgctxt "SelectableLabel|"
+msgid "Copy &Link Address"
+msgstr ""
+
+#: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr "Vybrat vše"

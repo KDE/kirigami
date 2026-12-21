@@ -258,7 +258,7 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr ""
 
-#: controls/SelectableLabel.qml:300
+#: controls/SelectableLabel.qml:305
 #, fuzzy
 #| msgctxt "AboutPage|"
 #| msgid "Copyright"
@@ -266,7 +266,15 @@ msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "Autoriõigus"
 
-#: controls/SelectableLabel.qml:313
+#: controls/SelectableLabel.qml:316
+#, fuzzy
+#| msgctxt "UrlButton|"
+#| msgid "Copy link address"
+msgctxt "SelectableLabel|"
+msgid "Copy &Link Address"
+msgstr "Kopeeri lingi aadress"
+
+#: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr ""
@@ -392,10 +400,6 @@ msgstr "Sulge külgriba"
 #~ msgctxt "ToolBarApplicationHeader|"
 #~ msgid "More Actions"
 #~ msgstr "Veel toiminguid"
-
-#~ msgctxt "UrlButton|"
-#~ msgid "Copy link address"
-#~ msgstr "Kopeeri lingi aadress"
 
 #~ msgctxt "SearchField|"
 #~ msgid "Search..."

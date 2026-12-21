@@ -219,7 +219,7 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr ""
 
-#: controls/SelectableLabel.qml:300
+#: controls/SelectableLabel.qml:305
 #, fuzzy
 #| msgctxt "AboutItem|"
 #| msgid "Copyright"
@@ -227,7 +227,12 @@ msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "Copyright"
 
-#: controls/SelectableLabel.qml:313
+#: controls/SelectableLabel.qml:316
+msgctxt "SelectableLabel|"
+msgid "Copy &Link Address"
+msgstr ""
+
+#: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr ""

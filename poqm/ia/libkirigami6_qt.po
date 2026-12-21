@@ -211,12 +211,20 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr "Netta cerca"
 
-#: controls/SelectableLabel.qml:300
+#: controls/SelectableLabel.qml:305
 msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "Copia"
 
-#: controls/SelectableLabel.qml:313
+#: controls/SelectableLabel.qml:316
+#, fuzzy
+#| msgctxt "UrlButton|"
+#| msgid "Copy link address"
+msgctxt "SelectableLabel|"
+msgid "Copy &Link Address"
+msgstr "Copia adresse de ligamine"
+
+#: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr "Selige toto"
@@ -347,10 +355,6 @@ msgstr "Claude"
 #~ msgctxt "ToolBarApplicationHeader|"
 #~ msgid "More Actions"
 #~ msgstr "Ulterior Actiones"
-
-#~ msgctxt "UrlButton|"
-#~ msgid "Copy link address"
-#~ msgstr "Copia adresse de ligamine"
 
 #~ msgctxt "LoadingPlaceholder|"
 #~ msgid "Still loading, please wait."

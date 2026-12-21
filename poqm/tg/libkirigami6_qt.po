@@ -252,7 +252,7 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr ""
 
-#: controls/SelectableLabel.qml:300
+#: controls/SelectableLabel.qml:305
 #, fuzzy
 #| msgctxt "AboutPage|"
 #| msgid "Copyright"
@@ -260,7 +260,15 @@ msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "Ҳуқуқи муаллиф"
 
-#: controls/SelectableLabel.qml:313
+#: controls/SelectableLabel.qml:316
+#, fuzzy
+#| msgctxt "UrlButton|"
+#| msgid "Copy link address"
+msgctxt "SelectableLabel|"
+msgid "Copy &Link Address"
+msgstr "Нусха бардоштани нишонии пайванд"
+
+#: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr ""
@@ -361,10 +369,6 @@ msgstr ""
 #~ msgctxt "ToolBarApplicationHeader|"
 #~ msgid "More Actions"
 #~ msgstr "Амалҳои бештар"
-
-#~ msgctxt "UrlButton|"
-#~ msgid "Copy link address"
-#~ msgstr "Нусха бардоштани нишонии пайванд"
 
 #~ msgctxt "SearchField|"
 #~ msgid "Search..."

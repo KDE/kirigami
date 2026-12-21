@@ -212,12 +212,20 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr "Zoeken wissen"
 
-#: controls/SelectableLabel.qml:300
+#: controls/SelectableLabel.qml:305
 msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "Kopie"
 
-#: controls/SelectableLabel.qml:313
+#: controls/SelectableLabel.qml:316
+#, fuzzy
+#| msgctxt "UrlButton|"
+#| msgid "Copy link address"
+msgctxt "SelectableLabel|"
+msgid "Copy &Link Address"
+msgstr "Koppelingsadres kopiëren"
+
+#: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr "Alles selecteren"
@@ -348,10 +356,6 @@ msgstr "Sluiten"
 #~ msgctxt "ToolBarApplicationHeader|"
 #~ msgid "More Actions"
 #~ msgstr "Meer acties"
-
-#~ msgctxt "UrlButton|"
-#~ msgid "Copy link address"
-#~ msgstr "Koppelingsadres kopiëren"
 
 #~ msgctxt "LoadingPlaceholder|"
 #~ msgid "Still loading, please wait."

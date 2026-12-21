@@ -218,12 +218,20 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr "Suche leeren"
 
-#: controls/SelectableLabel.qml:300
+#: controls/SelectableLabel.qml:305
 msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "Kopieren"
 
-#: controls/SelectableLabel.qml:313
+#: controls/SelectableLabel.qml:316
+#, fuzzy
+#| msgctxt "UrlButton|"
+#| msgid "Copy link address"
+msgctxt "SelectableLabel|"
+msgid "Copy &Link Address"
+msgstr "Verknüpfungsadresse kopieren"
+
+#: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr "Alles auswählen"
@@ -354,10 +362,6 @@ msgstr "Schließen"
 #~ msgctxt "ToolBarApplicationHeader|"
 #~ msgid "More Actions"
 #~ msgstr "Weitere Aktionen"
-
-#~ msgctxt "UrlButton|"
-#~ msgid "Copy link address"
-#~ msgstr "Verknüpfungsadresse kopieren"
 
 #, fuzzy
 #~| msgctxt "AboutPage|"

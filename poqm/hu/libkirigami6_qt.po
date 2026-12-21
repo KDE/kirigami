@@ -218,12 +218,20 @@ msgctxt "SearchField|"
 msgid "Clear search"
 msgstr "Keresés törlése"
 
-#: controls/SelectableLabel.qml:300
+#: controls/SelectableLabel.qml:305
 msgctxt "SelectableLabel|"
 msgid "Copy"
 msgstr "Másolás"
 
-#: controls/SelectableLabel.qml:313
+#: controls/SelectableLabel.qml:316
+#, fuzzy
+#| msgctxt "UrlButton|"
+#| msgid "Copy link address"
+msgctxt "SelectableLabel|"
+msgid "Copy &Link Address"
+msgstr "Hivatkozás címének másolása"
+
+#: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
 msgid "Select All"
 msgstr "Összes kijelölése"
@@ -354,10 +362,6 @@ msgstr "Bezárás"
 #~ msgctxt "ToolBarApplicationHeader|"
 #~ msgid "More Actions"
 #~ msgstr "További műveletek"
-
-#~ msgctxt "UrlButton|"
-#~ msgid "Copy link address"
-#~ msgstr "Hivatkozás címének másolása"
 
 #~ msgctxt "AboutItem|"
 #~ msgid "(%1)"
