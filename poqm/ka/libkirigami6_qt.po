@@ -219,7 +219,7 @@ msgstr "კოპირება"
 #: controls/SelectableLabel.qml:316
 msgctxt "SelectableLabel|"
 msgid "Copy &Link Address"
-msgstr ""
+msgstr "&ბმულის მისამართის კოპირება"
 
 #: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"

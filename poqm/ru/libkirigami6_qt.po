@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-11-13 07:44+0200\n"
+"PO-Revision-Date: 2026-12-21 07:47+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Basealt Translation Team\n"
 "Language: ru\n"
@@ -221,12 +221,9 @@ msgid "Copy"
 msgstr "Копировать"
 
 #: controls/SelectableLabel.qml:316
-#, fuzzy
-#| msgctxt "UrlButton|"
-#| msgid "Copy link address"
 msgctxt "SelectableLabel|"
 msgid "Copy &Link Address"
-msgstr "Скопировать адрес ссылки"
+msgstr "Скопировать &адрес ссылки"
 
 #: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
