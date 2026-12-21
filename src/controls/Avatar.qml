@@ -80,7 +80,7 @@ KT.Avatar {
         anchors.fill: parent
         radius: Math.min(width, height)
 
-        border.width: 1
+        border.width: avatarImage.visible ? 0 : 1
         border.color: root.color
         color: Platform.ColorUtils.tintWithAlpha(Platform.Theme.backgroundColor, border.color, 0.07)
     }
