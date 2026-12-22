@@ -191,14 +191,14 @@ msgid "Navigate Forward"
 msgstr "Navega avant"
 
 #: controls/private/PrivateActionToolButton.qml:120
-#: controls/SegmentedControl.qml:148
+#: controls/SegmentedControl.qml:149
 #, qt-format
 msgctxt "@info:tooltip %1 is a keyboard shorcut|"
 msgid "Trigger this action with %1"
 msgstr "Activa esta acció amb %1"
 
 #: controls/private/PrivateActionToolButton.qml:127
-#: controls/SegmentedControl.qml:155
+#: controls/SegmentedControl.qml:156
 #, qt-format
 msgctxt ""
 "@info:tooltip %1 is the tooltip of an action, %2 is its keyboard shorcut|"

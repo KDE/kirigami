@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-13 10:27+0100\n"
+"PO-Revision-Date: 2026-12-21 12:20+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -189,14 +189,14 @@ msgid "Navigate Forward"
 msgstr "Krmari naprej"
 
 #: controls/private/PrivateActionToolButton.qml:120
-#: controls/SegmentedControl.qml:148
+#: controls/SegmentedControl.qml:149
 #, qt-format
 msgctxt "@info:tooltip %1 is a keyboard shorcut|"
 msgid "Trigger this action with %1"
 msgstr "Sproži to dejavnost s %1"
 
 #: controls/private/PrivateActionToolButton.qml:127
-#: controls/SegmentedControl.qml:155
+#: controls/SegmentedControl.qml:156
 #, qt-format
 msgctxt ""
 "@info:tooltip %1 is the tooltip of an action, %2 is its keyboard shorcut|"
@@ -224,9 +224,6 @@ msgid "Copy"
 msgstr "Kopiraj"
 
 #: controls/SelectableLabel.qml:316
-#, fuzzy
-#| msgctxt "UrlButton|"
-#| msgid "Copy link address"
 msgctxt "SelectableLabel|"
 msgid "Copy &Link Address"
 msgstr "Kopiraj naslov povezave"

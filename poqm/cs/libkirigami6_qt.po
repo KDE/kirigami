@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-12-06 23:35+0100\n"
+"PO-Revision-Date: 2026-12-21 12:36+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Poedit 3.10\n"
+"X-Generator: Lokalize 26.12.0\n"
 "X-Qt-Contexts: true\n"
 
 #: controls/AboutItem.qml:175
@@ -184,14 +184,14 @@ msgid "Navigate Forward"
 msgstr "Přejít vpřed"
 
 #: controls/private/PrivateActionToolButton.qml:120
-#: controls/SegmentedControl.qml:148
+#: controls/SegmentedControl.qml:149
 #, qt-format
 msgctxt "@info:tooltip %1 is a keyboard shorcut|"
 msgid "Trigger this action with %1"
 msgstr "Spustit tuto akci pomocí %1"
 
 #: controls/private/PrivateActionToolButton.qml:127
-#: controls/SegmentedControl.qml:155
+#: controls/SegmentedControl.qml:156
 #, qt-format
 msgctxt ""
 "@info:tooltip %1 is the tooltip of an action, %2 is its keyboard shorcut|"
@@ -221,7 +221,7 @@ msgstr "Kopírovat"
 #: controls/SelectableLabel.qml:316
 msgctxt "SelectableLabel|"
 msgid "Copy &Link Address"
-msgstr ""
+msgstr "Ko&pírovat adresu odkazu"
 
 #: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"

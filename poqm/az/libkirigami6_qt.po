@@ -209,14 +209,14 @@ msgid "Navigate Forward"
 msgstr "İrəli hərəkət"
 
 #: controls/private/PrivateActionToolButton.qml:120
-#: controls/SegmentedControl.qml:148
+#: controls/SegmentedControl.qml:149
 #, qt-format
 msgctxt "@info:tooltip %1 is a keyboard shorcut|"
 msgid "Trigger this action with %1"
 msgstr ""
 
 #: controls/private/PrivateActionToolButton.qml:127
-#: controls/SegmentedControl.qml:155
+#: controls/SegmentedControl.qml:156
 #, fuzzy, qt-format
 #| msgctxt "AboutItem|"
 #| msgid "%1 (%2)"

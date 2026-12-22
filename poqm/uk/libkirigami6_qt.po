@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: libkirigami2plugin_qt\n"
-"PO-Revision-Date: 2026-11-13 09:12+0200\n"
+"PO-Revision-Date: 2026-12-21 19:04+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -189,14 +189,14 @@ msgid "Navigate Forward"
 msgstr "Перейти далі"
 
 #: controls/private/PrivateActionToolButton.qml:120
-#: controls/SegmentedControl.qml:148
+#: controls/SegmentedControl.qml:149
 #, qt-format
 msgctxt "@info:tooltip %1 is a keyboard shorcut|"
 msgid "Trigger this action with %1"
 msgstr "Виконати цю дію у відповідь на %1"
 
 #: controls/private/PrivateActionToolButton.qml:127
-#: controls/SegmentedControl.qml:155
+#: controls/SegmentedControl.qml:156
 #, qt-format
 msgctxt ""
 "@info:tooltip %1 is the tooltip of an action, %2 is its keyboard shorcut|"
@@ -224,12 +224,9 @@ msgid "Copy"
 msgstr "Копіювати"
 
 #: controls/SelectableLabel.qml:316
-#, fuzzy
-#| msgctxt "UrlButton|"
-#| msgid "Copy link address"
 msgctxt "SelectableLabel|"
 msgid "Copy &Link Address"
-msgstr "Копіювати адресу посилання"
+msgstr "Скопіювати адресу по&силання"
 
 #: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"

@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kirigami\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"PO-Revision-Date: 2026-11-13 08:45+0100\n"
+"PO-Revision-Date: 2026-12-21 10:01+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -191,14 +191,14 @@ msgid "Navigate Forward"
 msgstr "Navega endavant"
 
 #: controls/private/PrivateActionToolButton.qml:120
-#: controls/SegmentedControl.qml:148
+#: controls/SegmentedControl.qml:149
 #, qt-format
 msgctxt "@info:tooltip %1 is a keyboard shorcut|"
 msgid "Trigger this action with %1"
 msgstr "Activa aquesta acció amb %1"
 
 #: controls/private/PrivateActionToolButton.qml:127
-#: controls/SegmentedControl.qml:155
+#: controls/SegmentedControl.qml:156
 #, qt-format
 msgctxt ""
 "@info:tooltip %1 is the tooltip of an action, %2 is its keyboard shorcut|"
@@ -228,7 +228,7 @@ msgstr "Copia"
 #: controls/SelectableLabel.qml:316
 msgctxt "SelectableLabel|"
 msgid "Copy &Link Address"
-msgstr ""
+msgstr "Copia l'adreça de l'en&llaç"
 
 #: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"

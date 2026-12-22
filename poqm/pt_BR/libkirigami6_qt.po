@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libkirigami2plugin_qt\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"PO-Revision-Date: 2026-11-13 05:47-0300\n"
+"PO-Revision-Date: 2026-12-21 08:24-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Qt-Contexts: true\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: controls/AboutItem.qml:175
 #, qt-format
@@ -192,14 +192,14 @@ msgid "Navigate Forward"
 msgstr "Avançar"
 
 #: controls/private/PrivateActionToolButton.qml:120
-#: controls/SegmentedControl.qml:148
+#: controls/SegmentedControl.qml:149
 #, qt-format
 msgctxt "@info:tooltip %1 is a keyboard shorcut|"
 msgid "Trigger this action with %1"
 msgstr "Ative esta ação com %1"
 
 #: controls/private/PrivateActionToolButton.qml:127
-#: controls/SegmentedControl.qml:155
+#: controls/SegmentedControl.qml:156
 #, qt-format
 msgctxt ""
 "@info:tooltip %1 is the tooltip of an action, %2 is its keyboard shorcut|"
@@ -227,12 +227,9 @@ msgid "Copy"
 msgstr "Copiar"
 
 #: controls/SelectableLabel.qml:316
-#, fuzzy
-#| msgctxt "UrlButton|"
-#| msgid "Copy link address"
 msgctxt "SelectableLabel|"
 msgid "Copy &Link Address"
-msgstr "Copiar endereço do link"
+msgstr "Copiar endereço do &link"
 
 #: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
