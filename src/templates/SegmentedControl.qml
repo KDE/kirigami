@@ -79,6 +79,10 @@ T.Control {
     implicitWidth: contentItem.implicitWidth
     implicitHeight: contentItem.implicitHeight
 
+    onActiveFocusChanged: if (activeFocus && ((segmentRepeater.itemAt(0) as Loader).item as Item)) {
+        ((segmentRepeater.itemAt(0) as Loader).item as Item).forceActiveFocus(focusReason);
+    }
+
     QQC.ActionGroup {
         id: actionGroup
         exclusive: false
@@ -90,6 +94,7 @@ T.Control {
       spacing: root.spacing
 
         Repeater {
+            id: segmentRepeater
             model: root.actions
             delegate: Loader {
                 Layout.minimumWidth: item.Layout.minimumWidth
