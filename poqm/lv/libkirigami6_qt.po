@@ -1,9 +1,10 @@
 # SPDX-FileCopyrightText: 2024, 2025, 2026 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-02-06 14:14+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -18,13 +19,13 @@ msgstr ""
 #, qt-format
 msgctxt "AboutItem|"
 msgid "Visit %1's KDE Store page"
-msgstr ""
+msgstr "Apmeklēt %1 „KDE Store“ lapu"
 
 #: controls/AboutItem.qml:191
 #, qt-format
 msgctxt "AboutItem|"
 msgid "Send an email to %1"
-msgstr "Sūtīt e-pasta vēstuli „%1“"
+msgstr "Sūtīt e-pasta vēstuli: %1"
 
 #: controls/AboutItem.qml:232
 msgctxt "AboutItem|"
@@ -32,17 +33,14 @@ msgid "Copyright"
 msgstr "Autortiesības"
 
 #: controls/AboutItem.qml:241
-#, fuzzy
-#| msgctxt "AboutItem|"
-#| msgid "License:"
 msgctxt "AboutItem|"
 msgid "License"
-msgstr "Licence:"
+msgstr "Licence"
 
 #: controls/AboutItem.qml:298
 msgctxt "AboutItem|"
 msgid "Homepage"
-msgstr ""
+msgstr "Mājaslapa"
 
 #: controls/AboutItem.qml:312
 msgctxt "AboutItem|"
@@ -52,12 +50,9 @@ msgstr "Ziedot"
 #: controls/AboutItem.qml:326
 msgctxt "AboutItem|"
 msgid "Get Involved"
-msgstr "Iesaistīties"
+msgstr "Iesaistieties"
 
 #: controls/AboutItem.qml:340
-#, fuzzy
-#| msgctxt "AboutItem|"
-#| msgid "Report a Bug"
 msgctxt "AboutItem|"
 msgid "Report a bug"
 msgstr "Ziņot par kļūdu"
@@ -136,17 +131,17 @@ msgstr "Atvērt sānu joslu"
 #: controls/ListItemDragHandle.qml:154
 msgctxt "ListItemDragHandle|"
 msgid "Reorder"
-msgstr ""
+msgstr "Pārkārtot"
 
 #: controls/ListItemDragHandle.qml:175
 msgctxt "ListItemDragHandle|"
 msgid "Press Space to start reordering this item"
-msgstr ""
+msgstr "Nospiediet atstarpes taustiņu, lai sāktu šī vienuma pārkārtošanu"
 
 #: controls/ListItemDragHandle.qml:180
 msgctxt "ListItemDragHandle|"
 msgid "Arrow Up/Down keys to move"
-msgstr ""
+msgstr "Pārvietojiet ar bultiņu taustiņiem augšup/lejup"
 
 #: controls/LoadingPlaceholder.qml:59
 msgctxt "LoadingPlaceholder|"
@@ -193,13 +188,11 @@ msgstr "Iet uz priekšu"
 #, qt-format
 msgctxt "@info:tooltip %1 is a keyboard shorcut|"
 msgid "Trigger this action with %1"
-msgstr ""
+msgstr "Aktivizēt šo darbību ar %1"
 
 #: controls/private/PrivateActionToolButton.qml:127
 #: controls/SegmentedControl.qml:156
-#, fuzzy, qt-format
-#| msgctxt "AboutItem|"
-#| msgid "%1 (%2)"
+#, qt-format
 msgctxt ""
 "@info:tooltip %1 is the tooltip of an action, %2 is its keyboard shorcut|"
 msgid "%1 (%2)"
@@ -260,7 +253,7 @@ msgstr "Aizvērt"
 #, qt-format
 msgctxt "Kirigami::Platform::Settings|"
 msgid "KDE Frameworks %1"
-msgstr "KDE satvari %1"
+msgstr "KDE Frameworks %1"
 
 #: platform/settings.cpp:222
 #, qt-format
@@ -282,7 +275,7 @@ msgstr "Izdevās"
 #: templates/InlineMessage.qml:355
 msgctxt "InlineMessage|"
 msgid "Warning"
-msgstr "Uzmanību"
+msgstr "Brīdinājums"
 
 #: templates/InlineMessage.qml:357
 msgctxt "InlineMessage|"

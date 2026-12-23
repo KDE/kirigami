@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-11-13 14:31+0100\n"
+"PO-Revision-Date: 2026-12-21 14:09+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 "X-Qt-Contexts: true\n"
 
 #: controls/AboutItem.qml:175
@@ -217,12 +217,9 @@ msgid "Copy"
 msgstr "Copia"
 
 #: controls/SelectableLabel.qml:316
-#, fuzzy
-#| msgctxt "UrlButton|"
-#| msgid "Copy link address"
 msgctxt "SelectableLabel|"
 msgid "Copy &Link Address"
-msgstr "Copia indirizzo del collegamento"
+msgstr "Copia indirizzo del co&llegamento"
 
 #: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
