@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: libkirigami2plugin_qt\n"
-"PO-Revision-Date: 2026-12-01 11:28+0100\n"
+"PO-Revision-Date: 2026-12-23 11:35+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
 "Language: sr@latin\n"
@@ -224,7 +224,7 @@ msgstr "Kopiraj"
 #: controls/SelectableLabel.qml:316
 msgctxt "SelectableLabel|"
 msgid "Copy &Link Address"
-msgstr ""
+msgstr "Kopiraj &adresu veze"
 
 #: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
