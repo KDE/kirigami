@@ -295,16 +295,6 @@ void ColumnViewAttached::setOriginalParent(QQuickItem *parent)
     m_originalParent = parent;
 }
 
-bool ColumnViewAttached::shouldDeleteOnRemove() const
-{
-    return m_shouldDeleteOnRemove;
-}
-
-void ColumnViewAttached::setShouldDeleteOnRemove(bool del)
-{
-    m_shouldDeleteOnRemove = del;
-}
-
 bool ColumnViewAttached::preventStealing() const
 {
     return m_preventStealing;
@@ -1356,7 +1346,6 @@ void ColumnView::insertItem(int pos, QQuickItem *item)
     });
     ColumnViewAttached *attached = qobject_cast<ColumnViewAttached *>(qmlAttachedPropertiesObject<ColumnView>(item, true));
     attached->setOriginalParent(item->parentItem());
-    attached->setShouldDeleteOnRemove(item->parentItem() == nullptr && QQmlEngine::objectOwnership(item) == QQmlEngine::JavaScriptOwnership);
     item->setParentItem(m_contentItem);
     connect(item, &QQuickItem::implicitWidthChanged, this, &ColumnView::polish);
 
@@ -1417,11 +1406,7 @@ void ColumnView::replaceItem(int pos, QQuickItem *item)
 
     ColumnViewAttached *attached = qobject_cast<ColumnViewAttached *>(qmlAttachedPropertiesObject<ColumnView>(oldItem, false));
 
-    if (attached && attached->shouldDeleteOnRemove()) {
-        oldItem->deleteLater();
-    } else {
-        oldItem->setParentItem(attached ? attached->originalParent() : nullptr);
-    }
+    oldItem->setParentItem(attached ? attached->originalParent() : nullptr);
 
     Q_EMIT itemRemoved(oldItem);
 
@@ -1433,7 +1418,6 @@ void ColumnView::replaceItem(int pos, QQuickItem *item)
         });
         ColumnViewAttached *attached = qobject_cast<ColumnViewAttached *>(qmlAttachedPropertiesObject<ColumnView>(item, true));
         attached->setOriginalParent(item->parentItem());
-        attached->setShouldDeleteOnRemove(item->parentItem() == nullptr && QQmlEngine::objectOwnership(item) == QQmlEngine::JavaScriptOwnership);
         item->setParentItem(m_contentItem);
         connect(item, &QQuickItem::implicitWidthChanged, this, &ColumnView::polish);
 
@@ -1504,11 +1488,7 @@ QQuickItem *ColumnView::removeItem(QQuickItem *item)
 
     ColumnViewAttached *attached = qobject_cast<ColumnViewAttached *>(qmlAttachedPropertiesObject<ColumnView>(item, false));
 
-    if (attached && attached->shouldDeleteOnRemove()) {
-        item->deleteLater();
-    } else {
-        item->setParentItem(attached ? attached->originalParent() : nullptr);
-    }
+    item->setParentItem(attached ? attached->originalParent() : nullptr);
 
     // Don't notify if we removed from m_disappearingItems
     if (index >= 0) {

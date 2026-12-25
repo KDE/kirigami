@@ -940,7 +940,7 @@ QT.Control {
                 // instantiate page from component
                 // Important: The parent needs to be set otherwise a reference needs to be kept around
                 // to avoid the page being garbage collected.
-                page = pageComp.createObject(pagesLogic, properties || {});
+                page = pageComp.createObject(null, properties || {});
 
                 if (pageComp.status === Component.Error) {
                     throw new Error("Error while loading page: " + pageComp.errorString());
@@ -1007,9 +1007,11 @@ QT.Control {
                     id: pageTranslation
                     Translate {
                         id: transitionTransform
+
                         required property Item page
+
                         property bool wasDragging
-                        readonly property bool active: columnView.moving && columnView.columnResizeMode === KL.ColumnView.SingleColumn && hasOpaqueBackground(page) && hasOpaqueBackground(columnView.trailingVisibleItem)
+                        readonly property bool active: !!page && columnView.moving && columnView.columnResizeMode === KL.ColumnView.SingleColumn && hasOpaqueBackground(page) && hasOpaqueBackground(columnView.trailingVisibleItem)
 
                         // Backgrounds should come from the style and can be any kind of Item; don't assume a Rectangle
                         // We don't want fading in the case of see-through backgrounds
@@ -1025,9 +1027,15 @@ QT.Control {
                             return (background.color?.a ?? 0) === 1;
                         }
 
-                        readonly property real progress: Math.max(-1, Math.min(1, (page.x - columnView.contentX) / columnView.width))
+                        readonly property real progress: {
+                            if (!page) {
+                                return 0;
+                            }
+                            return Math.max(-1, Math.min(1, (page.x - columnView.contentX) / columnView.width));
+                        }
+
                         x: {
-                            if (!active) {
+                            if (!page || !active) {
                                 return 0;
                             }
 

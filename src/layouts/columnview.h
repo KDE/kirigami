@@ -194,9 +194,6 @@ public:
     QQuickItem *originalParent() const;
     void setOriginalParent(QQuickItem *parent);
 
-    bool shouldDeleteOnRemove() const;
-    void setShouldDeleteOnRemove(bool del);
-
     bool preventStealing() const;
     void setPreventStealing(bool prevent);
 
@@ -246,7 +243,6 @@ private:
     QPointer<QQuickItem> m_originalParent;
     bool m_customFillWidth = false;
     bool m_customReservedSpace = false;
-    bool m_shouldDeleteOnRemove = true;
     bool m_preventStealing = false;
     bool m_pinned = false;
     bool m_inViewport = false;
