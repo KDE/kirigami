@@ -32,7 +32,7 @@ import "private/globaltoolbar" as GlobalToolBar
 QT.Control {
     id: root
 
-//BEGIN PROPERTIES
+    //BEGIN PROPERTIES
     /*!
       \qmlproperty int PageRow::depth
       \brief This property holds the number of pages currently pushed onto the view.
@@ -43,7 +43,7 @@ QT.Control {
       \qmlproperty Page PageRow::lastItem
       \brief This property holds the last page in the row.
      */
-    readonly property Item lastItem: columnView.contentChildren.length > 0 ?  columnView.contentChildren[columnView.contentChildren.length - 1] : null
+    readonly property Item lastItem: columnView.contentChildren.length > 0 ? columnView.contentChildren[columnView.contentChildren.length - 1] : null
 
     /*!
       \qmlproperty Page PageRow::currentItem
@@ -210,9 +210,9 @@ QT.Control {
       \since 5.101
      */
     property bool popHiddenPages: false
-//END PROPERTIES
+    //END PROPERTIES
 
-//BEGIN FUNCTIONS
+    //BEGIN FUNCTIONS
     /*!
       \qmlmethod Page PageRow::push(var page, var properties)
 
@@ -235,12 +235,12 @@ QT.Control {
         if (!pagesLogic.verifyPages(page, properties)) {
             console.warn("Pushed pages do not conform to the rules. Please check the documentation.");
             console.trace();
-            return null
+            return null;
         }
 
-        const item = pagesLogic.insertPage_unchecked(currentIndex + 1, page, properties)
-        currentIndex = depth - 1
-        return item
+        const item = pagesLogic.insertPage_unchecked(currentIndex + 1, page, properties);
+        currentIndex = depth - 1;
+        return item;
     }
 
     /*!
@@ -266,18 +266,18 @@ QT.Control {
         if (!pagesLogic.verifyPages(page, properties)) {
             console.warn("Page pushed as a dialog or layer does not conform to the rules. Please check the documentation.");
             console.trace();
-            return null
+            return null;
         }
         let item;
         if (Platform.Settings.isMobile) {
             // open as a layer
             if (root.globalToolBar.style !== KC.ApplicationHeaderStyle.Breadcrumb) {
-                properties.globalToolBarStyle = root.globalToolBar.style
+                properties.globalToolBarStyle = root.globalToolBar.style;
             }
             item = layers.push(page, properties);
             item.KL.PageStack.closeDialog.connect(() => layers.pop());
             Object.defineProperty(item, 'closeDialog', {
-                value: function() {
+                value: function () {
                     console.warn("Calling closeDialog is deprecated. Use Kirigami.PageStack.closeDialog instead.");
                     layers.pop();
                 }
@@ -315,7 +315,7 @@ QT.Control {
             item = window.pageStack.push(page, properties);
             (item as Item).KL.PageStack.closeDialog.connect(() => window.close());
             Object.defineProperty(item, 'closeDialog', {
-                value: function() {
+                value: function () {
                     console.warn("Calling closeDialog is deprecated. Use Kirigami.PageStack.closeDialog instead.");
                     window.close();
                 }
@@ -355,7 +355,7 @@ QT.Control {
         if (!pagesLogic.verifyPages(page, properties)) {
             console.warn("Inserted pages do not conform to the rules. Please check the documentation.");
             console.trace();
-            return null
+            return null;
         }
 
         if (position < 0 || position > depth) {
@@ -363,7 +363,7 @@ QT.Control {
             console.trace();
             position = Math.max(0, Math.min(depth, position));
         }
-        return pagesLogic.insertPage_unchecked(position, page, properties)
+        return pagesLogic.insertPage_unchecked(position, page, properties);
     }
 
     /*!
@@ -393,7 +393,7 @@ QT.Control {
         if (depth > 0) {
             return columnView.removeItem(page) as QT.Page;
         }
-        return null
+        return null;
     }
 
     /*!
@@ -432,7 +432,7 @@ QT.Control {
         if (!pagesLogic.verifyPages(page, properties)) {
             console.warn("Specified pages do not conform to the rules. Please check the documentation.");
             console.trace();
-            return null
+            return null;
         }
 
         // Remove all pages on top of the one being replaced.
@@ -461,8 +461,8 @@ QT.Control {
         if (depth > 0)
             columnView.replaceItem(depth - 1, pageItem);
         else {
-            console.log("Calling replace on empty PageRow", pageItem)
-            columnView.addItem(pageItem)
+            console.log("Calling replace on empty PageRow", pageItem);
+            columnView.addItem(pageItem);
         }
         pagePushed(pageItem);
 
@@ -525,34 +525,36 @@ QT.Control {
       "backed" on
      */
     function goBack(event = null): void {
-        const backEvent = {accepted: false}
+        const backEvent = {
+            accepted: false
+        };
 
         if (layersStack.depth >= 1) {
             try { // app code might be screwy, but we still want to continue functioning if it throws an exception
-                layersStack.currentItem.backRequested(backEvent)
+                layersStack.currentItem.backRequested(backEvent);
             } catch (error) {}
 
             if (!backEvent.accepted) {
                 if (layersStack.depth > 1) {
-                    layersStack.pop()
+                    layersStack.pop();
                     if (event) {
-                        event.accepted = true
+                        event.accepted = true;
                     }
-                    return
+                    return;
                 }
             }
         }
 
         if (currentIndex >= 1) {
             try { // app code might be screwy, but we still want to continue functioning if it throws an exception
-                currentItem.backRequested(backEvent)
+                currentItem.backRequested(backEvent);
             } catch (error) {}
 
             if (!backEvent.accepted) {
                 if (depth > 1) {
-                    currentIndex = Math.max(0, currentIndex - 1)
+                    currentIndex = Math.max(0, currentIndex - 1);
                     if (event) {
-                        event.accepted = true
+                        event.accepted = true;
                     }
                 }
             }
@@ -568,11 +570,11 @@ QT.Control {
       i.e. currentIndex + 1.
      */
     function goForward(): void {
-        currentIndex = Math.min(depth - 1, currentIndex + 1)
+        currentIndex = Math.min(depth - 1, currentIndex + 1);
     }
-//END FUNCTIONS
+    //END FUNCTIONS
 
-//BEGIN signals & signal handlers
+    //BEGIN signals & signal handlers
     /*!
       \brief Emitted when a page has been inserted anywhere.
       \a position where the page has been inserted
@@ -605,10 +607,10 @@ QT.Control {
     onInitialPageChanged: {
         if (initialPage) {
             clear();
-            push(initialPage, null)
+            push(initialPage, null);
         }
     }
-/*
+    /*
     onActiveFocusChanged:  {
         if (activeFocus) {
             layersStack.currentItem.forceActiveFocus()
@@ -619,18 +621,18 @@ QT.Control {
         }
     }
 */
-//END signals & signal handlers
+    //END signals & signal handlers
 
     Connections {
         id: modalConnection
         target: root.leftSidebar
         function onModalChanged(): void {
             if (root.leftSidebar.modal) {
-                root.leftSidebar.parent = root.QQC2.Overlay.overlay
-                root.leftSidebar.background.parent.parent = null
+                root.leftSidebar.parent = root.QQC2.Overlay.overlay;
+                root.leftSidebar.background.parent.parent = null;
             } else {
-                root.leftSidebar.parent = sidebarControl
-                root.leftSidebar.background.parent.parent = sidebarControl
+                root.leftSidebar.parent = sidebarControl;
+                root.leftSidebar.background.parent.parent = sidebarControl;
             }
         }
     }
@@ -638,8 +640,8 @@ QT.Control {
     Connections {
         enabled: root.leftSidebar && root.leftSidebar.contentItem && !root.leftSidebar.modal
         target: root.leftSidebar?.contentItem.parent ?? null
-        function onParentChanged () {
-            root.leftSidebar.contentItem.parent.parent = sidebarControl
+        function onParentChanged() {
+            root.leftSidebar.contentItem.parent.parent = sidebarControl;
         }
     }
 
@@ -647,12 +649,12 @@ QT.Control {
     implicitHeight: contentItem.implicitHeight + topPadding + bottomPadding
 
     Shortcut {
-        sequences: [ StandardKey.Back ]
+        sequences: [StandardKey.Back]
         enabled: root.layers.depth > 1 || root.currentIndex > 0
         onActivated: root.goBack()
     }
     Shortcut {
-        sequences: [ StandardKey.Forward ]
+        sequences: [StandardKey.Forward]
         enabled: root.currentIndex < root.depth - 1
         onActivated: root.goForward()
     }
@@ -678,9 +680,7 @@ QT.Control {
             top: parent.top
             right: parent.right
             bottom: parent.bottom
-            topMargin: depth < 2
-                        ? globalToolBarUI.height
-                        : currentItem.KL.ColumnView.globalHeader?.height ?? 0
+            topMargin: depth < 2 ? globalToolBarUI.height : currentItem.KL.ColumnView.globalHeader?.height ?? 0
             bottomMargin: currentItem.KL.ColumnView.globalFooter?.height ?? 0
         }
         // placeholder as initial item
@@ -690,22 +690,22 @@ QT.Control {
             if (depth < 2) {
                 return;
             }
-            let item = layersStack.get(depth - 1)
+            let item = layersStack.get(depth - 1);
             // headers are parented to items in layers, so items can't clip otherwise headers become invisible
-            item.clip = false
+            item.clip = false;
 
             // For layers reparent the global header to the page
-            const header = item.KL.ColumnView.globalHeader
-            header.parent = item
-            header.anchors.bottom = item.top
-            header.anchors.left = item.left
-            header.anchors.right = item.right
+            const header = item.KL.ColumnView.globalHeader;
+            header.parent = item;
+            header.anchors.bottom = item.top;
+            header.anchors.left = item.left;
+            header.anchors.right = item.right;
 
-            const footer = item.KL.ColumnView.globalFooter
-            footer.parent = item
-            footer.anchors.top = item.bottom
-            footer.anchors.left = item.left
-            footer.anchors.right = item.right
+            const footer = item.KL.ColumnView.globalFooter;
+            footer.parent = item;
+            footer.anchors.top = item.bottom;
+            footer.anchors.left = item.left;
+            footer.anchors.right = item.right;
         }
 
         function clear(): void {
@@ -735,7 +735,7 @@ QT.Control {
                 }
                 YAnimator {
                     from: 0
-                    to: height/2
+                    to: height / 2
                     duration: Platform.Units.longDuration
                     easing.type: Easing.InCubic
                 }
@@ -753,15 +753,13 @@ QT.Control {
                     easing.type: Easing.InOutCubic
                 }
                 YAnimator {
-                    from: height/2
+                    from: height / 2
                     to: 0
                     duration: Platform.Units.longDuration
                     easing.type: Easing.OutCubic
                 }
             }
         }
-
-
 
         pushExit: Transition {
             PauseAnimation {
@@ -778,7 +776,7 @@ QT.Control {
                     easing.type: Easing.InOutCubic
                 }
                 YAnimator {
-                    from: height/2
+                    from: height / 2
                     to: 0
                     duration: Platform.Units.longDuration
                     easing.type: Easing.OutCubic
@@ -796,7 +794,7 @@ QT.Control {
                 }
                 YAnimator {
                     from: 0
-                    to: -height/2
+                    to: -height / 2
                     duration: Platform.Units.longDuration
                     easing.type: Easing.InOutCubic
                 }
@@ -819,7 +817,7 @@ QT.Control {
         // If load is asynchronous, it will fail to compute the initial implicitHeight
         // https://bugs.kde.org/show_bug.cgi?id=442660
         asynchronous: false
-        source: Qt.resolvedUrl("private/globaltoolbar/PageRowGlobalToolBarUI.qml");
+        source: Qt.resolvedUrl("private/globaltoolbar/PageRowGlobalToolBarUI.qml")
     }
 
     QtObject {
@@ -839,15 +837,14 @@ QT.Control {
             function validPage(page) {
                 //don't try adding an already existing page
                 if (page instanceof QT.Page && columnView.containsItem(page)) {
-                    console.log(`Page ${page} is already in the PageRow`)
-                    return false
+                    console.log(`Page ${page} is already in the PageRow`);
+                    return false;
                 }
-                return page instanceof QT.Page || page instanceof Component || typeof page === 'string'
-                    || (page && typeof page === 'object' && typeof page.toString() === 'string')
+                return page instanceof QT.Page || page instanceof Component || typeof page === 'string' || (page && typeof page === 'object' && typeof page.toString() === 'string');
             }
 
             // check page/pages that it is/they are valid
-            const pagesIsArr = Array.isArray(pages) && pages.length > 0
+            const pagesIsArr = Array.isArray(pages) && pages.length > 0;
             let isValidArrOfPages = pagesIsArr;
 
             if (pagesIsArr) {
@@ -861,7 +858,7 @@ QT.Control {
 
             // check properties object/array object validity
             const isProp = typeof properties === 'object';
-            const propsIsArr = Array.isArray(properties) && properties.length > 0
+            const propsIsArr = Array.isArray(properties) && properties.length > 0;
             let isValidPropArr = propsIsArr;
 
             if (propsIsArr) {
@@ -871,11 +868,10 @@ QT.Control {
                         break;
                     }
                 }
-                isValidPropArr = isValidPropArr && pages.length === properties.length
+                isValidPropArr = isValidPropArr && pages.length === properties.length;
             }
 
-            return (validPage(pages) || isValidArrOfPages)
-                && (!properties || (isProp || isValidPropArr))
+            return (validPage(pages) || isValidArrOfPages) && (!properties || (isProp || isValidPropArr));
         }
 
         function insertPage_unchecked(position, page, properties) {
@@ -934,7 +930,7 @@ QT.Control {
                 }
             }
 
-            return pageComp
+            return pageComp;
         }
 
         function initPage(page, properties): QT.Page {
@@ -1005,8 +1001,7 @@ QT.Control {
                     bottom: parent.bottom
                 }
 
-                topPadding: (globalToolBarUI.item as GlobalToolBar.PageRowGlobalToolBarUI)?.breadcrumbVisible
-                            ? globalToolBarUI.height : 0
+                topPadding: (globalToolBarUI.item as GlobalToolBar.PageRowGlobalToolBarUI)?.breadcrumbVisible ? globalToolBarUI.height : 0
 
                 Component {
                     id: pageTranslation
@@ -1014,10 +1009,7 @@ QT.Control {
                         id: transitionTransform
                         required property Item page
                         property bool wasDragging
-                        readonly property bool active: columnView.moving
-                                    && columnView.columnResizeMode === KL.ColumnView.SingleColumn
-                                    && hasOpaqueBackground(page)
-                                    && hasOpaqueBackground(columnView.trailingVisibleItem)
+                        readonly property bool active: columnView.moving && columnView.columnResizeMode === KL.ColumnView.SingleColumn && hasOpaqueBackground(page) && hasOpaqueBackground(columnView.trailingVisibleItem)
 
                         // Backgrounds should come from the style and can be any kind of Item; don't assume a Rectangle
                         // We don't want fading in the case of see-through backgrounds
@@ -1045,25 +1037,6 @@ QT.Control {
                                 return (columnView.contentX - page.x) + animDistance * progress;
                             }
                             return 0;
-                        }
-
-                        // Opacity binding: crossfade both pages.
-                        // Fade out when being pushed away, fade in when returning from pop.
-                        component OpacityBinding: Binding {
-                            target: transitionTransform.page
-                            property: "opacity"
-                            value: {
-                                if (transitionTransform.wasDragging || !transitionTransform.active) {
-                                    return 1;
-                                }
-                                var animProgress = transitionTransform.progress;
-                                if (animProgress > 0) {
-                                    return 1 - Math.min(1, animProgress);
-                                } else if (animProgress < 0) {
-                                    return 1 + Math.min(1, animProgress);
-                                }
-                                return 1;
-                            }
                         }
                         // NOTE: We use list<Binding> here instead of list<OpacityBinding> to work around QTBUG-144092
                         readonly property list<Binding> __opacityBindings: [
@@ -1100,7 +1073,9 @@ QT.Control {
                 interactive: Qt.platform.os !== 'android'
 
                 onItemInserted: (position, item) => {
-                    item.transform = pageTranslation.createObject(item, {page: item});
+                    item.transform = pageTranslation.createObject(item, {
+                        page: item
+                    });
                     item.KL.ColumnView.globalHeader.transform = item.transform;
                     item.KL.ColumnView.globalFooter.transform = item.transform;
                     root.pageInserted(position, item);
@@ -1120,14 +1095,31 @@ QT.Control {
                         let trailingVisibleItem = columnView.trailingVisibleItem;
 
                         // pop every page that isn't visible and at the top of the stack
-                        while (lastItem && columnView.trailingVisibleItem &&
-                            columnView.currentIndex !== columnView.contentChildren.length - 1 &&
-                            lastItem !== columnView.trailingVisibleItem && columnView.containsItem(lastItem)) {
+                        while (lastItem && columnView.trailingVisibleItem && columnView.currentIndex !== columnView.contentChildren.length - 1 && lastItem !== columnView.trailingVisibleItem && columnView.containsItem(lastItem)) {
                             root.pop();
                         }
                     }
                 }
             }
+        }
+    }
+
+    // Opacity binding: crossfade both pages.
+    // Fade out when being pushed away, fade in when returning from pop.
+    component OpacityBinding: Binding {
+        target: transitionTransform.page
+        property: "opacity"
+        value: {
+            if (transitionTransform.wasDragging || !transitionTransform.active) {
+                return 1;
+            }
+            var animProgress = transitionTransform.progress;
+            if (animProgress > 0) {
+                return 1 - Math.min(1, animProgress);
+            } else if (animProgress < 0) {
+                return 1 + Math.min(1, animProgress);
+            }
+            return 1;
         }
     }
 }
