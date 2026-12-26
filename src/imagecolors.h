@@ -16,7 +16,7 @@
 #include <QQuickItemGrabResult>
 #include <QQuickWindow>
 
-#include <platform/colorutils.h>
+#include "platform/colorutils.h"
 
 /*!
  * \qmlvaluetype imageColorsPaletteSwatch
