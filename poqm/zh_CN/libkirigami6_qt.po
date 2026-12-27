@@ -221,7 +221,7 @@ msgstr "复制"
 #: controls/SelectableLabel.qml:316
 msgctxt "SelectableLabel|"
 msgid "Copy &Link Address"
-msgstr ""
+msgstr "复制链接地址(&L)"
 
 #: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
