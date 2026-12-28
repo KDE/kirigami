@@ -223,7 +223,7 @@ msgstr "Nusxalaş"
 #: controls/SelectableLabel.qml:316
 msgctxt "SelectableLabel|"
 msgid "Copy &Link Address"
-msgstr ""
+msgstr "&Havola manzilini nusxalaş"
 
 #: controls/SelectableLabel.qml:328
 msgctxt "SelectableLabel|"
