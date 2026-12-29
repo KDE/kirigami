@@ -164,6 +164,12 @@ QQC2.Control {
     topPadding: 0
     bottomPadding: 0
 
+    // Each action has a full and an icon-only button, so the exclusivity can't
+    // be handled by the buttons: both would uncheck each other.
+    T.ActionGroup {
+        actions: root.actions.filter(action => action?.checkable && ((action as KC.Action)?.autoExclusive ?? false))
+    }
+
     contentItem: KL.ToolBarLayout {
         id: layout
         spacing: Platform.Units.smallSpacing

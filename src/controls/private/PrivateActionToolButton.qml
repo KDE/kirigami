@@ -71,7 +71,6 @@ QQC2.ToolButton {
     }
 
     visible: (action as KC.Action)?.visible ?? true
-    autoExclusive: (action as KC.Action)?.autoExclusive ?? false
 
     // Workaround for QTBUG-85941
     Binding {

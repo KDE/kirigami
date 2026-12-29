@@ -312,6 +312,48 @@ TestCase {
     }
 
     Component {
+        id: autoExclusive
+        Kirigami.ActionToolBar {
+            property int current: 0
+
+            font.pointSize: 10
+            actions: [
+                Kirigami.Action { text: "First"; checkable: true; autoExclusive: true; checked: current === 0 },
+                Kirigami.Action { text: "Second"; checkable: true; autoExclusive: true; checked: current === 1 },
+                Kirigami.Action { text: "Third"; checkable: true; autoExclusive: true; checked: current === 2 },
+                Kirigami.Action { text: "Independent"; checkable: true; checked: true }
+            ]
+        }
+    }
+
+    function test_autoExclusive_data() {
+        return [
+            { tag: "full", width: testCase.width },
+            { tag: "overflow", width: 50 }
+        ];
+    }
+
+    function test_autoExclusive(data) {
+        const toolbar = createTemporaryObject(autoExclusive, testCase, { width: data.width });
+        verify(toolbar);
+        tryVerify(() => toolbar.visibleWidth > 0);
+
+        const checkedActions = () => toolbar.actions.filter(action => action.checked).map(action => action.text);
+        compare(checkedActions(), ["First", "Independent"]);
+
+        toolbar.actions[1].trigger();
+        compare(checkedActions(), ["Second", "Independent"]);
+
+        // Triggering the checked action again must not uncheck it
+        toolbar.actions[1].trigger();
+        compare(checkedActions(), ["Second", "Independent"]);
+
+        // The bindings of the actions must still work
+        toolbar.current = 2;
+        compare(checkedActions(), ["Third", "Independent"]);
+    }
+
+    Component {
         id: toolbarComponent
         Kirigami.ToolBarLayout {
             fullDelegate: Item {}
