@@ -25,12 +25,42 @@ KT.OverlayDrawer {
             LayoutMirroring.enabled: false
 
             anchors {
-                top: root.edge === Qt.TopEdge ? parent.bottom : (root.edge === Qt.BottomEdge ? undefined : parent.top)
-                left: root.edge === Qt.LeftEdge ? parent.right : (root.edge === Qt.RightEdge ? undefined : parent.left)
-                right: root.edge === Qt.RightEdge ? parent.left : (root.edge === Qt.LeftEdge ? undefined : parent.right)
-                bottom: root.edge === Qt.BottomEdge ? parent.top : (root.edge === Qt.TopEdge ? undefined : parent.bottom)
+                top: parent.top
+                left: parent.left
+                right: parent.right
+                bottom: parent.bottom
                 topMargin: segmentedSeparator.height
             }
+            states: [
+                State {
+                    when: root.edge === Qt.TopEdge
+                    PropertyChanges {
+                        separator.anchors.top: separator.parent.bottom
+                        separator.anchors.bottom: undefined
+                    }
+                },
+                State {
+                    when: root.edge === Qt.LeftEdge
+                    PropertyChanges {
+                        separator.anchors.left: separator.parent.right
+                        separator.anchors.right: undefined
+                    }
+                },
+                State {
+                    when: root.edge === Qt.RightEdge
+                    PropertyChanges {
+                        separator.anchors.right: separator.parent.left
+                        separator.anchors.left: undefined
+                    }
+                },
+                State {
+                    when: root.edge === Qt.BottomEdge
+                    PropertyChanges {
+                        separator.anchors.top: undefined
+                        separator.anchors.bottom: separator.parent.top
+                    }
+                }
+            ]
 
             visible: !root.modal
 
