@@ -14,3 +14,4 @@ Options:
   - '--suppress-xml=cppcheck-suppressions.xml'
  run-qmllint: true
  run-installed-library-check-on: ['@all']
+ enable-ubsan: True
