@@ -84,7 +84,7 @@ Item {
     /*!
       The text wrap mode used for both the title and subtitle.
      */
-    property int wrapMode: Text.NoWrap
+    property int wrapMode: Text.Wrap
     /*!
       Make the implicit height use the subtitle's height even if no subtitle is set.
      */
@@ -122,73 +122,62 @@ Item {
     implicitWidth: Math.max(labelItem.implicitWidth, subtitleItem.implicitWidth)
     implicitHeight: labelItem.implicitHeight + (subtitleVisible ? subtitleItem.implicitHeight : 0)
 
-    Text {
-        id: labelItem
-
+    Column {
         anchors {
             left: parent.left
             right: parent.right
             verticalCenter: parent.verticalCenter
         }
 
-        // Switch off here as this is expected to be set in the base component.
-        Accessible.ignored: true
+        Text {
+            id: labelItem
 
-        text: root.title
-        color: root.color
-        font: root.font
-        elide: root.elide
-        wrapMode: root.wrapMode
-        textFormat: root.textFormat
+            anchors.left: parent.left
+            anchors.right: parent.right
 
-        onLinkActivated: link => root.linkActivated(link)
-        onLinkHovered: link => root.linkHovered(link)
+            // Switch off here as this is expected to be set in the base component.
+            Accessible.ignored: true
 
-        // Work around Qt bug where left aligned text is not right aligned
-        // in RTL mode unless horizontalAlignment is explicitly set.
-        // https://bugreports.qt.io/browse/QTBUG-95873
-        horizontalAlignment: Text.AlignLeft
+            text: root.title
+            color: root.color
+            font: root.font
+            elide: root.elide
+            wrapMode: root.wrapMode
+            textFormat: root.textFormat
 
-        // Note: Can't do this through ordinary bindings as the order between
-        // binding evaluation is not defined which leads to incorrect sizing or
-        // the QML engine complaining about not being able to anchor to null items.
-        states: State {
-            // Note: Same thing about visibility as in subtitleVisible above.
-            when: root.subtitle.length > 0
-            AnchorChanges {
-                target: labelItem
-                anchors.verticalCenter: undefined
-                anchors.bottom: subtitleItem.top
-            }
-        }
-    }
+            onLinkActivated: link => root.linkActivated(link)
+            onLinkHovered: link => root.linkHovered(link)
 
-    Text {
-        id: subtitleItem
-
-        anchors {
-            left: parent.left
-            right: parent.right
-            bottom: parent.bottom
+            // Work around Qt bug where left aligned text is not right aligned
+            // in RTL mode unless horizontalAlignment is explicitly set.
+            // https://bugreports.qt.io/browse/QTBUG-95873
+            horizontalAlignment: Text.AlignLeft
         }
 
-        text: root.subtitle
-        color: root.subtitleColor
-        font: root.subtitleFont
-        elide: root.elide
-        wrapMode: root.wrapMode
-        textFormat: root.textFormat
+        Text {
+            id: subtitleItem
 
-        visible: text.length > 0
+            anchors.left: parent.left
+            anchors.right: parent.right
 
-        onLinkActivated: link => root.linkActivated(link)
-        onLinkHovered: link => root.linkHovered(link)
+            text: root.subtitle
+            color: root.subtitleColor
+            font: root.subtitleFont
+            elide: root.elide
+            wrapMode: root.wrapMode
+            textFormat: root.textFormat
 
-        // Work around Qt bug where left aligned text is not right aligned
-        // in RTL mode unless horizontalAlignment is explicitly set.
-        // https://bugreports.qt.io/browse/QTBUG-95873
-        horizontalAlignment: Text.AlignLeft
+            visible: text.length > 0
 
-        renderType: Text.NativeRendering
+            onLinkActivated: link => root.linkActivated(link)
+            onLinkHovered: link => root.linkHovered(link)
+
+            // Work around Qt bug where left aligned text is not right aligned
+            // in RTL mode unless horizontalAlignment is explicitly set.
+            // https://bugreports.qt.io/browse/QTBUG-95873
+            horizontalAlignment: Text.AlignLeft
+
+            renderType: Text.NativeRendering
+        }
     }
 }
