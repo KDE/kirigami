@@ -24,6 +24,8 @@ KT.SegmentedControl {
         QQC.ToolButton {
             id: button
 
+            Layout.fillWidth: true
+            spacing: Platform.Units.smallSpacing
             padding: 5 // This hardcoded 5 is to match current breeze qstyle buttons
             implicitHeight: icon.implicitHeight + topPadding + bottomPadding
 
@@ -72,7 +74,7 @@ KT.SegmentedControl {
                     }
                     QQC.Label {
                         id: label
-                        Layout.fillWidth: true
+                        Layout.alignment: Qt.AlignCenter
                         Layout.fillHeight: true
                         visible: buttonLayout.labelVisible
                         text: buttonLayout.labelText
