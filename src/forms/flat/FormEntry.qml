@@ -135,9 +135,9 @@ FT.FormEntry {
             id: layout
             spacing: parent.spacing
             Layout.fillWidth: true
-            Layout.minimumWidth: contentItemWrapper.Layout.minimumWidth + (trailingItems.Layout.minimumWidth > -1 ? trailingItems.Layout.minimumWidth : 0)
-            Layout.preferredWidth: contentItemWrapper.implicitWidth + trailingItems.implicitWidth
-            Layout.maximumWidth: contentItemWrapper.Layout.maximumWidth + trailingItems.Layout.maximumWidth
+            Layout.minimumWidth: contentItemWrapper.Layout.minimumWidth + (trailingItems.Layout.minimumWidth > -1 ? trailingItems.Layout.minimumWidth : 0) + (trailingItems.visible ? spacing : 0)
+            Layout.preferredWidth: contentItemWrapper.implicitWidth + trailingItems.implicitWidth + (trailingItems.visible ? spacing : 0)
+            Layout.maximumWidth: contentItemWrapper.Layout.maximumWidth + trailingItems.Layout.maximumWidth + (trailingItems.visible ? spacing : 0)
 
             Layout.leftMargin: leadingItems.visibleChildren.length > 0 ? 0 : -mainLayout.spacing
             Layout.rightMargin: trailingItems.visibleChildren.length > 0 ? 0 : -mainLayout.spacing
