@@ -1061,6 +1061,7 @@ ColumnView::ColumnView(QQuickItem *parent)
 
 ColumnView::~ColumnView()
 {
+    delete m_contentItem;
 }
 
 ColumnView::ColumnResizeMode ColumnView::columnResizeMode() const
